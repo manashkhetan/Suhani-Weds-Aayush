@@ -1,0 +1,78 @@
+/** ds-allow-hardcode: design-token definition file (raw values belong here and only here)
+ * Semantic colour tokens — what a colour is FOR. Components use only these.
+ * Translucent variants are derived with color-mix() so no raw rgba values leak into components.
+ */
+:root {
+  /* Surfaces */
+  --color-surface-page: var(--palette-cream-100);
+  --color-surface-raised: var(--palette-cream-0);
+  --color-surface-soft: var(--palette-cream-50);
+  --color-surface-warm: var(--palette-cream-250);
+  --color-surface-dark: var(--palette-wine-800);
+  --color-surface-darker: var(--palette-wine-900);
+  --color-surface-darkest: var(--palette-wine-950);
+  --color-surface-footer: var(--palette-wine-850);
+  --color-surface-card-dark: var(--palette-wine-700);
+  --color-surface-card-dark-hover: var(--palette-wine-650);
+  --color-surface-card-dark-active: var(--palette-wine-600);
+
+  /* Text */
+  --color-text: var(--palette-ink-900);
+  --color-text-muted: var(--palette-ink-700);
+  --color-text-subtle: var(--palette-ink-600);
+  --color-text-heading: var(--palette-wine-800);
+  --color-text-accent: var(--palette-rose-700);
+  --color-text-on-dark: var(--palette-cream-0);
+  --color-text-on-dark-warm: var(--palette-cream-150);
+  --color-text-on-dark-soft: var(--palette-blush-200);
+  --color-text-on-dark-muted: var(--palette-blush-300);
+  --color-text-gold: var(--palette-gold-200);
+  --color-text-gold-strong: var(--palette-gold-300);
+  --color-text-gold-deep: var(--palette-gold-800);
+  --color-text-footer-small: var(--palette-gold-600);
+
+  /* Accent */
+  --color-accent: var(--palette-gold-500);
+  --color-accent-light: var(--palette-gold-200);
+  --color-accent-bright: var(--palette-gold-400);
+  --color-accent-metal: var(--palette-gold-450);
+  --color-accent-deep: var(--palette-gold-800);
+  --color-accent-bronze: var(--palette-gold-700);
+  --color-accent-rose: var(--palette-rose-700);
+
+  /* Borders & lines */
+  --color-border-gold: color-mix(in srgb, var(--palette-gold-200) 45%, transparent);
+  --color-border-gold-subtle: color-mix(in srgb, var(--palette-gold-200) 25%, transparent);
+  --color-border-gold-strong: color-mix(in srgb, var(--palette-gold-200) 65%, transparent);
+  --color-border-card: color-mix(in srgb, var(--palette-gold-500) 45%, transparent);
+  --color-border-card-soft: color-mix(in srgb, var(--palette-gold-500) 35%, transparent);
+  --color-border-wine-soft: color-mix(in srgb, var(--palette-rose-700) 22%, transparent);
+  --color-line: color-mix(in srgb, var(--palette-gold-800) 35%, transparent);
+
+  /* Translucent overlays */
+  --color-overlay-dialog: color-mix(in srgb, var(--palette-wine-950) 88%, transparent);
+  --color-overlay-hero-edge: color-mix(in srgb, var(--palette-wine-900) 80%, transparent);
+  --color-overlay-hero-center: color-mix(in srgb, var(--palette-wine-750) 17%, transparent);
+  --color-overlay-dark-glass: color-mix(in srgb, var(--palette-wine-900) 92%, transparent);
+  --color-overlay-dark-panel: color-mix(in srgb, var(--palette-wine-950) 58%, transparent);
+  --color-overlay-dark-soft: color-mix(in srgb, var(--palette-wine-900) 45%, transparent);
+  --color-overlay-gold-wash: color-mix(in srgb, var(--palette-gold-200) 12%, transparent);
+  --color-overlay-gold-faint: color-mix(in srgb, var(--palette-gold-200) 6%, transparent);
+  --color-overlay-wine-tint: color-mix(in srgb, var(--palette-rose-700) 7%, transparent);
+  --color-glow-gold: color-mix(in srgb, var(--palette-gold-200) 55%, transparent);
+  --color-glow-gold-soft: color-mix(in srgb, var(--palette-gold-200) 30%, transparent);
+
+  /* Shadows' base colours */
+  --color-shadow: color-mix(in srgb, var(--palette-black) 40%, transparent);
+  --color-shadow-strong: color-mix(in srgb, var(--palette-black) 65%, transparent);
+  --color-shadow-text: color-mix(in srgb, var(--palette-black) 75%, transparent);
+  --color-shadow-warm: color-mix(in srgb, var(--palette-wine-800) 10%, transparent);
+
+  /* Focus */
+  --color-focus-ring: var(--palette-gold-200);
+  --color-focus-ring-on-light: var(--palette-rose-700);
+
+  /* Selection */
+  --color-selection-bg: var(--palette-wine-800);
+  --color-selection-text: var(--palette-gold-200);
+}

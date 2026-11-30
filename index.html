@@ -1,832 +1,262 @@
 <!doctype html>
-<html lang="en" prefix="og: https://ogp.me/ns#">
+<html lang="en" data-asset-base="assets/">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#20040e">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="color-scheme" content="light">
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    if (!window.location.hash) window.scrollTo(0, 0);
+    // Before first paint: mark JS, and apply the visitor's animation choice (on unless they turned it off).
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.motion = localStorage.getItem('suhani-aayush-motion') === 'off' ? 'off' : 'on'; }
+    catch (e) { document.documentElement.dataset.motion = 'on'; }
   </script>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/images/ganesh-idol-emblem.png">
-  <link rel="apple-touch-icon" href="assets/images/ganesh-idol-emblem.png">
-
-  <!-- Primary SEO Metadata -->
-  <title>Suhani &amp; Aayush | Royal Jaipur Wedding Invitation</title>
-  <meta name="title" content="Suhani &amp; Aayush | Royal Jaipur Wedding Invitation">
-  <meta name="description" content="With the divine blessings of Lord Ganesha and our families, we joyfully invite you to the royal wedding celebration of Suhani Khetan &amp; Aayush Agarwal on 12 December 2026 at Agarsen Bhawan, Jhunjhunu, Rajasthan.">
-  <meta name="keywords" content="Suhani Khetan, Aayush Agarwal, Suhani Weds Aayush, Wedding Invitation, Jaipur Wedding, Royal Indian Wedding, Rajasthani Wedding, Agarsen Bhawan Jhunjhunu">
+  <title>Suhani &amp; Aayush | Royal Rajasthani Wedding Invitation</title>
+  <meta name="description" content="With the divine blessings of Lord Ganesha and our families, we joyfully invite you to the wedding celebration of Suhani Khetan &amp; Aayush Agarwal on 12 December 2026 at Agarsen Bhawan, Jhunjhunu, Rajasthan.">
   <meta name="author" content="Khetan &amp; Agarwal Families">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://suhani-aayush.wedding/">
+  <!-- A private family invitation: keep phone numbers and home address out of search engines. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://manashkhetan.github.io/Suhani-Weds-Aayush/">
 
-  <!-- Open Graph / Facebook / WhatsApp SEO -->
-  <meta property="og:type" content="event">
+  <!-- Link previews (WhatsApp / Facebook / X) need absolute URLs -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://manashkhetan.github.io/Suhani-Weds-Aayush/">
   <meta property="og:site_name" content="Suhani &amp; Aayush Wedding">
-  <meta property="og:title" content="Suhani &amp; Aayush | Royal Jaipur Wedding Invitation">
-  <meta property="og:description" content="A royal Jaipur-inspired wedding invitation celebrating the union of Suhani Khetan &amp; Aayush Agarwal on 12 December 2026 in Jhunjhunu, Rajasthan.">
-  <meta property="og:image" content="assets/images/jaipur-wedding-hero.png">
-  <meta property="og:image:alt" content="Royal Jaipur Palace Wedding Backdrop for Suhani &amp; Aayush">
+  <meta property="og:title" content="Suhani &amp; Aayush | Wedding Invitation · 12 December 2026">
+  <meta property="og:description" content="With the blessings of Lord Ganesha and our families, we invite you to celebrate the wedding of Suhani Khetan &amp; Aayush Agarwal in Jhunjhunu, Rajasthan.">
+  <meta property="og:image" content="https://manashkhetan.github.io/Suhani-Weds-Aayush/assets/images/social/og-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rajasthani palace wedding backdrop for Suhani &amp; Aayush">
   <meta property="og:locale" content="en_IN">
-
-  <!-- Twitter Card SEO -->
+  <meta property="og:locale:alternate" content="hi_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Suhani &amp; Aayush | Royal Jaipur Wedding Invitation">
-  <meta name="twitter:description" content="A royal Jaipur-inspired wedding celebration of Suhani Khetan &amp; Aayush Agarwal on 12 December 2026.">
-  <meta name="twitter:image" content="assets/images/jaipur-wedding-hero.png">
+  <meta name="twitter:image" content="https://manashkhetan.github.io/Suhani-Weds-Aayush/assets/images/social/og-share.jpg">
 
-  <!-- Performance Preconnects & Fonts -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/images/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Gotu&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Gotu&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
 
-  <!-- Critical Asset Preloads -->
-  <link rel="preload" as="image" href="assets/images/jaipur-wedding-hero.png">
-  <link rel="preload" as="image" href="assets/images/ganesh-idol-emblem.png">
+  <link rel="preload" as="image" type="image/webp" href="assets/images/hero/wedding-hero-960.webp" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/images/hero/wedding-hero-1672.webp" media="(min-width: 761px)" fetchpriority="high">
 
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261021-uncropped-functions">
+  <!-- Styles in cascade order: tokens → base → layout → components → utilities -->
+  <link rel="stylesheet" href="css/tokens/primitives.css">
+  <link rel="stylesheet" href="css/tokens/color.css">
+  <link rel="stylesheet" href="css/tokens/typography.css">
+  <link rel="stylesheet" href="css/tokens/spacing.css">
+  <link rel="stylesheet" href="css/tokens/sizing.css">
+  <link rel="stylesheet" href="css/tokens/shape.css">
+  <link rel="stylesheet" href="css/tokens/elevation.css">
+  <link rel="stylesheet" href="css/tokens/motion.css">
+  <link rel="stylesheet" href="css/tokens/layers.css">
+  <link rel="stylesheet" href="css/tokens/ceremony-themes.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/global.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/a11y.css">
+  <link rel="stylesheet" href="css/base/interaction.css">
+  <link rel="stylesheet" href="css/layout/section.css">
+  <link rel="stylesheet" href="css/components/section-heading.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/site-nav.css">
+  <link rel="stylesheet" href="css/components/lang-toggle.css">
+  <link rel="stylesheet" href="css/components/hero.css">
+  <link rel="stylesheet" href="css/components/invocation.css">
+  <link rel="stylesheet" href="css/components/couple.css">
+  <link rel="stylesheet" href="css/components/countdown.css">
+  <link rel="stylesheet" href="css/components/ceremony-schedule.css">
+  <link rel="stylesheet" href="css/components/ceremony-card.css">
+  <link rel="stylesheet" href="css/components/family-card.css">
+  <link rel="stylesheet" href="css/components/phone-link.css">
+  <link rel="stylesheet" href="css/components/music-toggle.css">
+  <link rel="stylesheet" href="css/components/site-footer.css">
+  <link rel="stylesheet" href="css/components/motion-toggle.css">
+  <link rel="stylesheet" href="css/utilities/utilities.css">
 
-  <!-- Universal Scripts -->
-  <script src="assets/js/countdown.js" defer></script>
-  <script src="assets/js/main.js?v=20261021-weds-connector" defer></script>
+  <script type="module" src="js/main.js"></script>
 
-  <!-- Schema.org JSON-LD Structured Data for Supreme SEO -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Event",
-        "@id": "https://suhani-aayush.wedding/#event",
-        "name": "Suhani & Aayush Royal Wedding Ceremony",
-        "description": "The wedding celebrations of Suhani Khetan and Aayush Agarwal in royal Rajasthani tradition.",
-        "startDate": "2026-12-08T14:00:00+05:30",
-        "endDate": "2026-12-12T23:59:00+05:30",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "Agarsen Bhawan",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Agarsen Bhawan",
-            "addressLocality": "Jhunjhunu",
-            "addressRegion": "Rajasthan",
-            "addressCountry": "IN"
-          }
-        },
-        "image": [
-          "assets/images/jaipur-wedding-hero.png"
-        ],
-        "organizer": {
-          "@type": "Organization",
-          "name": "Khetan & Agarwal Families"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://suhani-aayush.wedding/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Invitation & Countdown",
-            "item": "https://suhani-aayush.wedding/#invitation"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Celebrations & Venue",
-            "item": "https://suhani-aayush.wedding/#celebrations"
-          }
-        ]
-      }
-    ]
+    "@type": "Event",
+    "name": "Wedding celebrations of Suhani Khetan & Aayush Agarwal",
+    "description": "Nine ceremonies, from Shree Ganesh Sthapana to the Saat Pheras, in Rajasthani tradition.",
+    "startDate": "2026-12-06T10:15:00+05:30",
+    "endDate": "2026-12-12T23:59:00+05:30",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "Agarsen Bhawan",
+      "address": { "@type": "PostalAddress", "addressLocality": "Jhunjhunu", "addressRegion": "Rajasthan", "postalCode": "333001", "addressCountry": "IN" }
+    },
+    "image": ["https://manashkhetan.github.io/Suhani-Weds-Aayush/assets/images/social/og-share.jpg"],
+    "organizer": { "@type": "Organization", "name": "Khetan & Agarwal Families" }
   }
   </script>
 </head>
 <body>
-  <!-- Accessibility Skip Link -->
-  <a class="skip" href="#main">Skip to invitation content</a>
+  <a class="skip-link" href="#invitation" data-i18n="skip">Skip to invitation content</a>
 
-  <!-- Royal Language Selection Modal ("Always Ask" on entry) -->
-  <aside class="lang-modal-overlay" id="lang-modal" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title" aria-describedby="lang-modal-desc">
-    <div class="lang-modal-card">
-      <div class="lang-modal-crest" aria-hidden="true">
-        <span class="motif">✦ ❖ ✦</span>
-      </div>
-      <div class="lang-modal-monogram">S<span class="amp">&amp;</span>A</div>
-      <h2 class="lang-modal-title" id="lang-modal-title">Welcome &middot; सादर आमंत्रण</h2>
-      <p class="lang-modal-desc" id="lang-modal-desc">Please choose your preferred language to experience the royal celebration.</p>
-      <p class="lang-modal-desc-hi">कृपया मांगलिक उत्सव का आनंद लेने हेतु अपनी पसंदीदा भाषा चुनें।</p>
-      
-      <div class="lang-options-grid">
-        <button class="lang-option-card" type="button" data-lang="en" aria-label="Select English (India)">
-          <span class="lang-badge">EN</span>
-          <span class="lang-card-main">English</span>
-          <span class="lang-card-sub">India</span>
-          <span class="lang-card-tag">Experience in English</span>
-        </button>
-        <button class="lang-option-card" type="button" data-lang="hi" aria-label="हिन्दी (भारत) चुनें">
-          <span class="lang-badge">हिं</span>
-          <span class="lang-card-main">हिन्दी</span>
-          <span class="lang-card-sub">भारत</span>
-          <span class="lang-card-tag">पारंपरिक हिंदी अनुभव</span>
-        </button>
-      </div>
 
-      <div class="lang-modal-footer">
-        <span class="lang-modal-note">You can switch language anytime from the top navigation bar. &middot; आप किसी भी समय ऊपर नेविगेशन बार से भाषा बदल सकते हैं।</span>
-      </div>
+  <!-- Site header: a direct child of <body> so the fixed bar stacks above every section -->
+  <header class="site-header">
+  <nav class="site-nav" data-component="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label: nav.label">
+    <a class="monogram" href="#top"><span aria-hidden="true">S<span class="monogram__amp">&amp;</span>A</span><span class="visually-hidden" data-i18n="nav.home">Suhani &amp; Aayush, back to top</span></a>
+    <div class="site-nav__actions">
+      <ul class="site-nav__links" id="site-nav-links">
+        <li><a class="site-nav__link" href="#invitation" data-i18n="nav.invitation">Invitation</a></li>
+        <li><a class="site-nav__link" href="#celebrations" data-i18n="nav.celebrations">Celebrations</a></li>
+        <li><a class="site-nav__link" href="#family" data-i18n="nav.family">Family Details</a></li>
+      </ul>
+      <button class="lang-toggle" type="button" data-component="lang-toggle">
+        <svg class="lang-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span class="visually-hidden" data-i18n="lang.togglePrefix">Switch language:</span>
+        <span data-i18n="lang.toggle" lang="hi">हिन्दी</span>
+      </button>
+      <button class="site-nav__menu-toggle" type="button" data-nav-toggle aria-controls="site-nav-links" aria-expanded="false" aria-label="Open section menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-  </aside>
-
-  <!-- Header / Hero Section (Grand Entrance) -->
-  <header class="hero" id="top">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="mono" href="#top" aria-label="Suhani &amp; Aayush Monogram">S<span class="amp">&amp;</span>A</a>
-      <div class="nav-right">
-        <div class="links">
-          <a href="#invitation" data-i18n="nav_invitation">Invitation</a>
-          <a href="#celebrations" data-i18n="nav_celebrations">Celebrations</a>
-          <a href="#family" data-i18n="nav_family">Family Details</a>
-        </div>
-        <button class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Switch Language / भाषा बदलें" type="button">
-          <span class="lang-toggle-icon" aria-hidden="true">🌐</span>
-          <span class="lang-toggle-text" data-i18n="nav_lang_toggle">हिन्दी</span>
-        </button>
-      </div>
-    </nav>
-
-    <div class="hero-copy">
-      <!-- Sacred Spiritual Invocation (Top Positioned) -->
-      <div class="hero-invocation">
-        <div class="ganesh-idol" role="img" aria-label="Lord Ganesha golden devotional emblem"></div>
-        <div class="mantra" lang="sa">ॐ श्री गणेशाय नमः</div>
-        <div class="shloka" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</div>
-      </div>
-
-      <!-- Wedding Announcement & Couple Names -->
-      <div class="hero-main-content">
-        <div class="eyebrow" data-i18n="hero_eyebrow">Together with their families</div>
-        <h1 data-i18n="hero_names">Suhani <span class="amp">&amp;</span> Aayush</h1>
-        <div class="hero-lineage" aria-label="Couple family details">
-          <div class="lineage-person">
-            <h2 class="lineage-name" data-i18n="hero_bride_name">SUHANI KHETAN</h2>
-            <p class="lineage-parents" data-i18n="hero_bride_parents">Daughter of Manju Khetan and Sanjay Kumar Khetan</p>
-            <p class="lineage-grandparents" data-i18n="hero_bride_grandparents">Grand Daughter of Late Gayatri Devi and Late Hanuman Parsad Khetan</p>
-          </div>
-          <div class="hero-connector" data-i18n="hero_connector">Weds</div>
-          <div class="lineage-person">
-            <h2 class="lineage-name" data-i18n="hero_groom_name">AAYUSH AGARWAL</h2>
-            <p class="lineage-parents" data-i18n="hero_groom_parents">Son of Neelam Agarwal and Sanjay Agarwal</p>
-            <p class="lineage-grandparents" data-i18n="hero_groom_grandparents">Grand Son of Vimla Devi and Late Jitendra Kumar Agarwal</p>
-          </div>
-        </div>
-        <div class="date" data-i18n="hero_date">Saturday, 12 December 2026</div>
-        <div class="place" data-i18n="hero_place">AGARSEN BHAWAN · JHUNJHUNU, RAJASTHAN</div>
-        <a class="button" href="#invitation" data-i18n="hero_cta">Discover our celebration <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
+  </nav>
   </header>
 
-  <!-- Main Narrative Sequence -->
   <main id="main">
-    <!-- 1. A Sacred Invitation & Countdown (Merged Unified Section) -->
-    <section class="section intro" id="invitation" aria-labelledby="invitation-heading">
-      <span class="motif reveal" aria-hidden="true">✦ ❖ ✦</span>
-      <p class="eyebrow eyebrow-rose reveal reveal-delay-1" data-i18n="invitation_eyebrow">A sacred invitation</p>
-      <h2 class="title reveal reveal-delay-1" id="invitation-heading" data-i18n="invitation_title">A celebration woven<br>with love.</h2>
-      <p class="lead reveal reveal-delay-2" data-i18n="invitation_lead">With hearts full of joy and families full of blessings, we invite you to celebrate the beautiful beginning of Suhani and Aayush’s forever—surrounded by colour, music and the warmth of those we love.</p>
+  <section class="hero" id="top" aria-label="Suhani &amp; Aayush">
 
-      <!-- Integrated Countdown Block -->
-      <div class="countdown-block reveal reveal-delay-2" id="countdown" aria-labelledby="countdown-heading">
-        <span class="motif" aria-hidden="true">✦ ❖ ✦</span>
-        <p class="eyebrow eyebrow-rose countdown-eyebrow" id="countdown-heading" data-i18n="countdown_eyebrow">The royal day awaits</p>
-        <div class="timer" aria-label="Countdown to the wedding ceremony" role="timer">
-          <div class="unit">
-            <b id="days">0</b>
-            <span data-i18n="countdown_days">Days</span>
-          </div>
-          <div class="unit">
-            <b id="hours">0</b>
-            <span data-i18n="countdown_hours">Hours</span>
-          </div>
-          <div class="unit">
-            <b id="minutes">0</b>
-            <span data-i18n="countdown_minutes">Minutes</span>
-          </div>
-          <div class="unit">
-            <b id="seconds">0</b>
-            <span data-i18n="countdown_seconds">Seconds</span>
-          </div>
-        </div>
+    <div class="hero__inner">
+      <div class="invocation">
+        <img class="invocation__emblem" src="assets/images/emblem/ganesh-emblem-320.webp" width="320" height="320" alt="Lord Ganesha golden devotional emblem" data-i18n-attr="alt: hero.emblemAlt" fetchpriority="high">
+        <p class="invocation__mantra" lang="sa">ॐ श्री गणेशाय नमः</p>
+        <p class="invocation__shloka" lang="sa">
+          <span class="invocation__shloka-line">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।</span>
+          <span class="invocation__shloka-line">निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</span>
+        </p>
       </div>
-      <a class="button dark family-quick-link reveal reveal-delay-2" href="#family" data-i18n="family_open">Meet our family &amp; well-wishers <span aria-hidden="true">↓</span></a>
-    </section>
 
-    <!-- 2. The Wedding Festivities (Interactive Tabbed Showcase & Itinerary) -->
-    <section class="section celebrations" id="celebrations" aria-labelledby="celebrations-heading">
-      <span class="motif reveal" aria-hidden="true">✦ ❖ ✦</span>
-      <p class="eyebrow reveal reveal-delay-1" data-i18n="celebrations_eyebrow">Ceremonies &amp; Festivities</p>
-      <h2 class="title reveal reveal-delay-1" id="celebrations-heading" data-i18n="celebrations_title">The wedding festivities</h2>
-      <p class="lead reveal reveal-delay-2" data-i18n="celebrations_lead">Nine cherished moments. One unforgettable celebration.</p>
+      <div class="hero__main">
+        <h1 class="visually-hidden" data-i18n="hero.title">Suhani &amp; Aayush</h1>
 
-      <!-- Royal Festivity Tabs Component -->
-      <div class="tabs-container">
-        <!-- Horizontal Scrollable Tab Navigation -->
-        <div class="tabs-nav-wrapper">
-          <div class="festivity-tabs" role="tablist" aria-label="Wedding Ceremonies and Celebrations">
-            <!-- 01: Mangal Paath -->
-            <button class="festivity-tab-btn active" role="tab" id="tab-mangal-paath" aria-selected="true" aria-controls="panel-mangal-paath" tabindex="0" data-index="0" data-theme="mangal-paath">
-              <span class="tab-badge">01</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/mangal-paath.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab1_name">Mangal Paath</span>
-                <span class="tab-date" data-i18n="tab1_date">08 Dec</span>
-              </span>
-            </button>
-
-            <!-- 02: Ganesh Sthapana -->
-            <button class="festivity-tab-btn" role="tab" id="tab-ganesh-pooja" aria-selected="false" aria-controls="panel-ganesh-pooja" tabindex="-1" data-index="1" data-theme="ganesh-pooja">
-              <span class="tab-badge">02</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/ganesh-pooja.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab2_name">Ganesh Sthapana</span>
-                <span class="tab-date" data-i18n="tab2_date">06 Dec</span>
-              </span>
-            </button>
-
-            <!-- 03: Haldi -->
-            <button class="festivity-tab-btn" role="tab" id="tab-haldi" aria-selected="false" aria-controls="panel-haldi" tabindex="-1" data-index="2" data-theme="haldi">
-              <span class="tab-badge">03</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/haldi.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab3_name">Haldi</span>
-                <span class="tab-date" data-i18n="tab3_date">12 Dec</span>
-              </span>
-            </button>
-
-            <!-- 04: Mehendi -->
-            <button class="festivity-tab-btn" role="tab" id="tab-mehendi" aria-selected="false" aria-controls="panel-mehendi" tabindex="-1" data-index="3" data-theme="mehendi">
-              <span class="tab-badge">04</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/mehendi.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab4_name">Mehendi</span>
-                <span class="tab-date" data-i18n="tab4_date">10 Dec</span>
-              </span>
-            </button>
-
-            <!-- 05: Engagement -->
-            <button class="festivity-tab-btn" role="tab" id="tab-engagement" aria-selected="false" aria-controls="panel-engagement" tabindex="-1" data-index="4" data-theme="engagement">
-              <span class="tab-badge">05</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/engagement.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab5_name">Engagement</span>
-                <span class="tab-date" data-i18n="tab5_date">11 Dec</span>
-              </span>
-            </button>
-
-            <!-- 06: Sangeet -->
-            <button class="festivity-tab-btn" role="tab" id="tab-sangeet" aria-selected="false" aria-controls="panel-sangeet" tabindex="-1" data-index="5" data-theme="sangeet">
-              <span class="tab-badge">06</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/sangeet.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab6_name">Sangeet</span>
-                <span class="tab-date" data-i18n="tab6_date">11 Dec</span>
-              </span>
-            </button>
-
-            <!-- 07: Mayra -->
-            <button class="festivity-tab-btn" role="tab" id="tab-mayra" aria-selected="false" aria-controls="panel-mayra" tabindex="-1" data-index="6" data-theme="mayra">
-              <span class="tab-badge">07</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/mayra.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab7_name">Mayra</span>
-                <span class="tab-date" data-i18n="tab7_date">12 Dec</span>
-              </span>
-            </button>
-
-            <!-- 08: Baraat Swagat -->
-            <button class="festivity-tab-btn" role="tab" id="tab-barat" aria-selected="false" aria-controls="panel-barat" tabindex="-1" data-index="7" data-theme="barat">
-              <span class="tab-badge">08</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/barat-swagat.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab8_name">Baraat Swagat</span>
-                <span class="tab-date" data-i18n="tab8_date">12 Dec</span>
-              </span>
-            </button>
-
-            <!-- 09: The Wedding -->
-            <button class="festivity-tab-btn" role="tab" id="tab-wedding" aria-selected="false" aria-controls="panel-wedding" tabindex="-1" data-index="8" data-theme="wedding">
-              <span class="tab-badge">09</span>
-              <span class="tab-icon-wrap" aria-hidden="true">
-                <img src="assets/images/events/wedding.svg" alt="" width="24" height="24" loading="lazy">
-              </span>
-              <span class="tab-text-group">
-                <span class="tab-name" data-i18n="tab9_name">The Wedding</span>
-                <span class="tab-date" data-i18n="tab9_date">12 Dec</span>
-              </span>
-            </button>
+        <div class="couple" role="group" aria-label="Families of the bride and groom" data-i18n-attr="aria-label: hero.lineageLabel">
+          <div class="couple__side couple__side--bride">
+            <p class="couple__role" data-i18n="hero.brideRole">The Bride</p>
+            <p class="couple__name" aria-hidden="true" data-i18n="hero.bride">Suhani</p>
+            <p class="couple__parents" data-i18n="hero.brideParents">Daughter of Smt. Manju &amp; Shri Sanjay Kumar Khetan</p>
+            <p class="couple__grandparents" data-i18n="hero.brideGrandparents">Granddaughter of Late Smt. Gayatri Devi &amp; Late Shri Hanuman Parsad Khetan</p>
+          </div>
+          <div class="couple__knot" aria-hidden="true">
+            <span class="couple__line"></span>
+            <span class="couple__amp">&amp;</span>
+            <span class="couple__line"></span>
+          </div>
+          <div class="couple__side couple__side--groom">
+            <p class="couple__role" data-i18n="hero.groomRole">The Groom</p>
+            <p class="couple__name" aria-hidden="true" data-i18n="hero.groom">Aayush</p>
+            <p class="couple__parents" data-i18n="hero.groomParents">Son of Smt. Neelam &amp; Shri Sanjay Agarwal</p>
+            <p class="couple__grandparents" data-i18n="hero.groomGrandparents">Grandson of Smt. Vimla Devi &amp; Late Shri Jitendra Kumar Agarwal</p>
           </div>
         </div>
 
-        <!-- Featured Celebration Showcase Panels with Carousel Side Arrows -->
-        <div class="festivity-carousel-wrapper">
-          <button class="festivity-carousel-arrow prev-btn" aria-label="Previous celebration" type="button" title="Previous Celebration">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-
-          <div class="festivity-panels">
-            <!-- Panel 01: Mangal Paath -->
-            <article class="festivity-panel active theme-mangal-paath" id="panel-mangal-paath" role="tabpanel" aria-labelledby="tab-mangal-paath" tabindex="0">
-              <div class="festivity-card">
-                <div class="panel-visual">
-                  <div class="patrika-frame">
-                    <div class="patrika-inner">
-                      <img class="panel-painting" src="assets/images/mangal-paath-event.png" alt="Shri Chavo Sati Dadi Ji Sacred Mangal Paath Shrine &amp; Darbar" width="300" height="400" loading="eager" fetchpriority="high">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel1_tag">✦ Auspicious Ritual ✦</span>
-                  <h3 class="panel-title" data-i18n="panel1_title">Shri Chavo Sati Dadi Ji Mangal Paath</h3>
-                  <p class="panel-subtitle" data-i18n="panel1_subtitle">Devotional chanting, sacred hymns &amp; Kuldevi blessings</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-08" data-i18n="panel1_date">Tuesday, 08 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel1_time">Afternoon 02:00 PM onwards</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel1_venue">Khetan Home, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel1_desc">Commencing our auspicious wedding festivities with the divine blessings of Shri Chavo Sati Dadi Ji. Family and loved ones unite for an enchanting devotional Mangal Paath and spiritual bhajans to shower sacred grace upon the couple.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/3Qpw6zP7Wb7Zi5eU6" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Panel 02: Ganesh Sthapana -->
-          <article class="festivity-panel theme-ganesh-pooja" id="panel-ganesh-pooja" role="tabpanel" aria-labelledby="tab-ganesh-pooja" tabindex="0" hidden>
-            <div class="festivity-card">
-              <div class="panel-visual">
-                <div class="patrika-frame">
-                  <div class="patrika-inner">
-                    <img class="panel-painting" src="assets/images/ganesh-pooja-event.png" alt="Sacred Lord Ganesh Sthapana &amp; Pooja Ceremony" width="300" height="400" loading="lazy">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel2_tag">✦ Sacred Invocation ✦</span>
-                  <h3 class="panel-title" data-i18n="panel2_title">Shree Ganesh Sthapana &amp; Pooja</h3>
-                  <p class="panel-subtitle" data-i18n="panel2_subtitle">Invoking Lord Ganesha for auspicious beginnings</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-06" data-i18n="panel2_date">Sunday, 06 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel2_time">Morning 10:15 AM onwards</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel2_venue">Khetan Home, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel2_desc">Invoking the supreme blessings of Vighnaharta Lord Ganesha with traditional Vedic chants, modak offerings, and Mangal Sthapana to ensure our wedding journey proceeds smoothly and joyfully.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/3Qpw6zP7Wb7Zi5eU6" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Panel 03: Haldi -->
-          <article class="festivity-panel theme-haldi" id="panel-haldi" role="tabpanel" aria-labelledby="tab-haldi" tabindex="0" hidden>
-            <div class="festivity-card">
-              <div class="panel-visual">
-                <div class="patrika-frame">
-                  <div class="patrika-inner">
-                    <img class="panel-painting" src="assets/images/haldi-event.png" alt="Haldi Brass Urli with Turmeric &amp; Marigolds" width="300" height="400" loading="lazy">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel3_tag">✦ Auspicious Ritual ✦</span>
-                  <h3 class="panel-title" data-i18n="panel3_title">Haldi Rasam</h3>
-                  <p class="panel-subtitle" data-i18n="panel3_subtitle">Sunshine, smiles and sacred turmeric blessings</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-12" data-i18n="panel3_date">Saturday, 12 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel3_time">Morning 11:30 AM onwards</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel3_venue">Agarsen Bhawan, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel3_desc">A joyous morning draped in golden sunshine, marigold petals, and heartfelt blessings. Family and loved ones unite to apply fragrant haldi paste, sanctifying the bride and groom for their sacred journey ahead.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/N4aKyTfUwJiYLvmE7" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Panel 04: Mehendi -->
-          <article class="festivity-panel theme-mehendi" id="panel-mehendi" role="tabpanel" aria-labelledby="tab-mehendi" tabindex="0" hidden>
-            <div class="festivity-card">
-              <div class="panel-visual">
-                <div class="patrika-frame">
-                  <div class="patrika-inner">
-                    <img class="panel-painting" src="assets/images/mehendi-event.png" alt="Traditional Henna Mehndi Ceremony" width="300" height="400" loading="lazy">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel4_tag">✦ Auspicious Celebration ✦</span>
-                  <h3 class="panel-title" data-i18n="panel4_title">Mehendi Ki Raat</h3>
-                  <p class="panel-subtitle" data-i18n="panel4_subtitle">An evening of intricate henna and musical memories</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-10" data-i18n="panel4_date">Thursday, 10 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel4_time">Evening onwards</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel4_venue">Khetan Home, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel4_desc">An enchanting celebration filled with the fragrant scent of fresh henna, folk melodies, and laughter. Watch the intricate mehndi bloom into deep crimson hues representing timeless love and prosperity.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/3Qpw6zP7Wb7Zi5eU6" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Panel 05: Engagement -->
-          <article class="festivity-panel theme-engagement" id="panel-engagement" role="tabpanel" aria-labelledby="tab-engagement" tabindex="0" hidden>
-            <div class="festivity-card">
-              <div class="panel-visual">
-                <div class="patrika-frame">
-                  <div class="patrika-inner">
-                    <img class="panel-painting" src="assets/images/engagement-event.png" alt="Royal Solitaire Diamond Rings &amp; Casket Ceremony" width="300" height="400" loading="lazy">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel5_tag">✦ Auspicious Ceremony ✦</span>
-                  <h3 class="panel-title" data-i18n="panel5_title">The Royal Engagement (Sagai)</h3>
-                  <p class="panel-subtitle" data-i18n="panel5_subtitle">A sacred promise of forever &amp; ring ceremony</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-11" data-i18n="panel5_date">Friday, 11 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel5_time">Evening 06:00 PM onwards</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel5_venue">Royal Banquet Hall, Agrasen Bhawan, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel5_desc">An elegant and royal gathering where two souls pledge their eternal devotion. Suhani and Aayush exchange rings amidst family warmth, sacred Vedic blessings, and celebratory toasts.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/N4aKyTfUwJiYLvmE7" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Panel 06: Sangeet -->
-          <article class="festivity-panel theme-sangeet" id="panel-sangeet" role="tabpanel" aria-labelledby="tab-sangeet" tabindex="0" hidden>
-            <div class="festivity-card">
-              <div class="panel-visual">
-                <div class="patrika-frame">
-                  <div class="patrika-inner">
-                    <img class="panel-painting" src="assets/images/sangeet-event.png" alt="Festive Royal Dholak, Tabla, Sitar &amp; Ghungroo Musical Night" width="300" height="400" loading="lazy">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel6_tag">✦ Auspicious Celebration ✦</span>
-                  <h3 class="panel-title" data-i18n="panel6_title">Sangeet Sandhya</h3>
-                  <p class="panel-subtitle" data-i18n="panel6_subtitle">Dance, laughter, dholak beats and a night to remember</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-11" data-i18n="panel6_date">Friday, 11 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel6_time">Night 07:00 PM onwards</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel6_venue">Main Palace Stage, Agrasen Bhawan, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel6_desc">A dazzling night of rhythm, celebration, and joy! Both families come together on stage to celebrate the union with electric performances, Rajasthani folk dances, and foot-tapping music.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/N4aKyTfUwJiYLvmE7" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Panel 07: Mayra -->
-          <article class="festivity-panel theme-mayra" id="panel-mayra" role="tabpanel" aria-labelledby="tab-mayra" tabindex="0" hidden>
-            <div class="festivity-card">
-              <div class="panel-visual">
-                <div class="patrika-frame">
-                  <div class="patrika-inner">
-                    <img class="panel-painting" src="assets/images/mayra-event.png" alt="Traditional Rajasthani Mayra Bhaat Shagun &amp; Chunri Ceremony" width="300" height="400" loading="lazy">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel7_tag">✦ Traditional Shagun ✦</span>
-                  <h3 class="panel-title" data-i18n="panel7_title">Shubh Mayra (Bhaat)</h3>
-                  <p class="panel-subtitle" data-i18n="panel7_subtitle">Maternal blessings, royal chunri &amp; traditional shagun</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-12" data-i18n="panel7_date">Saturday, 12 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel7_time">Morning 10:30 AM onwards</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel7_venue">Agrasen Bhawan Courtyard, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel7_desc">A heartwarming Rajasthani tradition where maternal uncles and grandparents present auspicious Chunri, traditional shagun gifts, and heartfelt blessings to celebrate family lineage and love.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/N4aKyTfUwJiYLvmE7" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Panel 08: Baraat Swagat -->
-          <article class="festivity-panel theme-barat" id="panel-barat" role="tabpanel" aria-labelledby="tab-barat" tabindex="0" hidden>
-            <div class="festivity-card">
-              <div class="panel-visual">
-                <div class="patrika-frame">
-                  <div class="patrika-inner">
-                    <img class="panel-painting" src="assets/images/baraat-swagat-event.png" alt="Royal Rajasthani Barat Procession with Decorated Wedding Horse &amp; Aarti Thali" width="300" height="400" loading="lazy">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel8_tag">✦ Auspicious Welcome ✦</span>
-                  <h3 class="panel-title" data-i18n="panel8_title">Shahi Baraat Swagat</h3>
-                  <p class="panel-subtitle" data-i18n="panel8_subtitle">A royal Rajasthani welcome with ghodi, toran and shehnai</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-12" data-i18n="panel8_date">Saturday, 12 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel8_time">Evening onwards</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel8_venue">Grand Palace Entrance, Agrasen Bhawan, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel8_desc">A grand arrival marked by the majestic regal ghodi, joyous brass bands, showering of rose petals, the traditional Toran ritual, and the affectionate Milni ceremony uniting both families.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/N4aKyTfUwJiYLvmE7" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Panel 09: The Wedding -->
-          <article class="festivity-panel theme-wedding" id="panel-wedding" role="tabpanel" aria-labelledby="tab-wedding" tabindex="0" hidden>
-            <div class="festivity-card">
-              <div class="panel-visual">
-                <div class="patrika-frame">
-                  <div class="patrika-inner">
-                    <img class="panel-painting" src="assets/images/wedding-event.png" alt="Sacred Vedic Phera Agni Kund with Floral Mandap &amp; Varmala" width="300" height="400" loading="lazy">
-                  </div>
-                </div>
-              </div>
-              <div class="panel-content">
-                <div class="panel-header">
-                  <span class="panel-tag" data-i18n="panel9_tag">✦ The Sacred Union ✦</span>
-                  <h3 class="panel-title" data-i18n="panel9_title">Shubh Vivaah (Saat Pheras)</h3>
-                  <p class="panel-subtitle" data-i18n="panel9_subtitle">Sacred Vedic Agni Kund pheras &amp; our forever begins</p>
-                </div>
-                
-                <div class="panel-meta-grid">
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_date">Date</span>
-                    <time class="meta-value" datetime="2026-12-12" data-i18n="panel9_date">Saturday, 12 December 2026</time>
-                  </div>
-                  <div class="meta-item">
-                    <span class="meta-label" data-i18n="meta_label_time">Time</span>
-                    <span class="meta-value" data-i18n="panel9_time">Auspicious Wedding Muhurat</span>
-                  </div>
-                  <div class="meta-item meta-venue">
-                    <span class="meta-label" data-i18n="meta_label_venue">Venue</span>
-                    <address class="meta-value" data-i18n="panel9_venue">Vedic Mandapam, Agrasen Bhawan, Jhunjhunu</address>
-                  </div>
-                </div>
-
-                <p class="panel-desc" data-i18n="panel9_desc">Beneath the illuminated Mandapam and beside the sacred Agni Kund, Suhani and Aayush take the auspicious seven pheras and solemn vows, joining their hands and lives for eternity.</p>
-
-                <div class="panel-actions">
-                  <a class="button festivity-btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/N4aKyTfUwJiYLvmE7" data-i18n="panel_btn">View Venue Location <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <button class="festivity-carousel-arrow next-btn" aria-label="Next celebration" type="button" title="Next Celebration">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
+        <p class="hero__date">
+          <svg class="hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <time datetime="2026-12-12" data-i18n="hero.date">Saturday, 12 December 2026</time>
+        </p>
+        <p class="hero__place">
+          <svg class="hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span data-i18n="hero.place">Agarsen Bhawan · Jhunjhunu, Rajasthan</span>
+        </p>
+        <a class="btn hero__cta" href="#invitation"><span data-i18n="hero.cta">Discover our celebration</span> <span class="btn__icon" aria-hidden="true">&darr;</span></a>
       </div>
+    </div>
+  </section>
 
-      <!-- Tab Carousel Indicator Dots -->
-      <div class="festivity-dots" role="tablist" aria-label="Celebration indicator dots">
-        <button class="dot-btn active" data-index="0" aria-label="Go to Mangal Paath" type="button"></button>
-        <button class="dot-btn" data-index="1" aria-label="Go to Ganesh Sthapana" type="button"></button>
-        <button class="dot-btn" data-index="2" aria-label="Go to Haldi" type="button"></button>
-        <button class="dot-btn" data-index="3" aria-label="Go to Mehendi" type="button"></button>
-        <button class="dot-btn" data-index="4" aria-label="Go to Engagement" type="button"></button>
-        <button class="dot-btn" data-index="5" aria-label="Go to Sangeet" type="button"></button>
-        <button class="dot-btn" data-index="6" aria-label="Go to Mayra" type="button"></button>
-        <button class="dot-btn" data-index="7" aria-label="Go to Baraat Swagat" type="button"></button>
-        <button class="dot-btn" data-index="8" aria-label="Go to The Wedding" type="button"></button>
-      </div>
-      </div>
-    </section>
+    <section class="section section--light on-light" id="invitation" aria-labelledby="invitation-title">
+      <div class="container container--text">
+        <span class="motif reveal" aria-hidden="true">&#10022; &#10070; &#10022;</span>
+        <p class="eyebrow eyebrow--rose reveal" style="--reveal-order: 1" data-i18n="invitation.eyebrow">A sacred invitation</p>
+        <h2 class="heading-title reveal" style="--reveal-order: 1" id="invitation-title"><span data-i18n="invitation.title1">A celebration woven</span><br><span data-i18n="invitation.title2">with love.</span></h2>
+        <p class="heading-lead reveal" style="--reveal-order: 2" data-i18n="invitation.lead">With hearts full of joy and families full of blessings, we invite you to celebrate the beautiful beginning of Suhani and Aayush’s forever, surrounded by colour, music and the warmth of those we love.</p>
 
-    <!-- 3. Family & Well-Wishers (Royal Family Patrika) -->
-    <section class="section family" id="family" aria-labelledby="family-heading">
-      <span class="motif reveal" aria-hidden="true">✦ ❖ ✦</span>
-      <p class="eyebrow eyebrow-rose reveal reveal-delay-1" data-i18n="family_eyebrow">With blessings and affection</p>
-      <h2 class="title reveal reveal-delay-1" id="family-heading" data-i18n="family_title">Family &amp; Well-Wishers</h2>
-      <div class="family-divider reveal reveal-delay-1" aria-hidden="true"><span></span>✦<span></span></div>
-
-      <div class="family-grid">
-        <article class="family-card family-card-featured reveal">
-          <p class="family-role" data-i18n="family_uttrakankshi">Awaiting Your Auspicious Presence</p>
-          <h3 class="family-name" data-i18n="family_sanjay_name">SANJAY KUMAR KHETAN</h3>
-          <address class="family-address" data-i18n="family_sanjay_address">Khetano Ka Mohalla<br>Jhunjhunu - 333001 (Rajasthan)</address>
-          <a class="family-phone family-phone-light" href="tel:9461248831">9461248831</a>
-        </article>
-
-        <article class="family-card family-card-hosts reveal reveal-delay-1">
-          <p class="family-role" data-i18n="family_welcome_hosts">Welcome Hosts</p>
-          <div class="host-list">
-            <div class="host-entry">
-              <h3 class="family-name" data-i18n="family_ajay_name">Ajay Khetan</h3>
-              <a class="family-phone" href="tel:7877059871">7877059871</a>
-            </div>
-            <div class="host-entry">
-              <h3 class="family-name" data-i18n="family_manash_name">Manash Khetan</h3>
-              <a class="family-phone" href="tel:7014640904">7014640904</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="family-card reveal reveal-delay-2">
-          <p class="family-role" data-i18n="family_visheshagrah">Special Invitation</p>
-          <h3 class="family-name family-name-paired" data-i18n="family_gupta_names">SAROJ DEVI - OMPARKASH GUPTA</h3>
-        </article>
-
-        <article class="family-card family-card-maternal reveal reveal-delay-2">
-          <p class="family-role" data-i18n="family_maternal_heading">Maternal Family</p>
-          <h3 class="family-name" data-i18n="family_maternal_name">Gopiram Untwalia</h3>
-        </article>
-
-        <article class="family-card family-card-wishes reveal reveal-delay-2">
-          <p class="family-role" data-i18n="family_darshanabhilashi">With Best Wishes</p>
-          <ul class="family-members" aria-label="Family members">
-            <li data-i18n="family_member_1">VIJAY KUMAR</li>
-            <li data-i18n="family_member_2">PREM KUMAR</li>
-            <li data-i18n="family_member_3">JYOTI PARKASH</li>
-            <li data-i18n="family_member_4">JAY PARKASH</li>
+        <div class="countdown reveal" style="--reveal-order: 2" data-component="countdown" data-target="2026-12-12T00:00:00+05:30" data-state="counting" role="group" aria-labelledby="countdown-title">
+          <span class="motif" aria-hidden="true">&#10022; &#10070; &#10022;</span>
+          <p class="eyebrow eyebrow--rose" id="countdown-title" data-i18n="countdown.eyebrow">The royal day awaits</p>
+          <ul class="countdown__units" role="list" aria-label="Time remaining until the wedding day" data-i18n-attr="aria-label: countdown.label">
+            <li class="countdown__unit"><b class="countdown__value" data-unit="days">0</b><span class="countdown__label" data-i18n="countdown.days">Days</span></li>
+            <li class="countdown__unit"><b class="countdown__value" data-unit="hours">00</b><span class="countdown__label" data-i18n="countdown.hours">Hours</span></li>
+            <li class="countdown__unit"><b class="countdown__value" data-unit="minutes">00</b><span class="countdown__label" data-i18n="countdown.minutes">Minutes</span></li>
+            <li class="countdown__unit"><b class="countdown__value" data-unit="seconds">00</b><span class="countdown__label" data-i18n="countdown.seconds">Seconds</span></li>
           </ul>
-          <p class="family-closing" data-i18n="family_closing">And the Entire Khetan Family</p>
-        </article>
-      </div>
+          <p class="countdown__message countdown__message--today" data-i18n="countdown.today">Today is the day! Join us in blessing Suhani &amp; Aayush.</p>
+          <p class="countdown__message countdown__message--after" data-i18n="countdown.after">Suhani &amp; Aayush are now happily married. Thank you for your blessings.</p>
+        </div>
 
-      <a class="button dark family-back reveal reveal-delay-2" href="#top" data-i18n="family_back">Back to invitation <span aria-hidden="true">↑</span></a>
+        <a class="btn btn--outline u-mt-lg reveal" href="#family"><span data-i18n="invitation.familyLink">Meet our family &amp; well-wishers</span> <span class="btn__icon" aria-hidden="true">&darr;</span></a>
+      </div>
+    </section>
+
+    <section class="section section--dark on-dark" id="celebrations" aria-labelledby="celebrations-title">
+      <span class="motif reveal" aria-hidden="true">&#10022; &#10070; &#10022;</span>
+      <p class="eyebrow reveal" style="--reveal-order: 1" data-i18n="celebrations.eyebrow">Ceremonies &amp; Festivities</p>
+      <h2 class="heading-title reveal" style="--reveal-order: 1" id="celebrations-title" data-i18n="celebrations.title">The wedding festivities</h2>
+      <p class="heading-lead reveal" style="--reveal-order: 2" data-i18n="celebrations.lead">Nine cherished moments. One unforgettable celebration.</p>
+      <div class="ceremony-schedule" data-component="ceremony-schedule">
+        <noscript><p class="heading-lead">Please enable JavaScript to browse the nine ceremonies.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section--family on-light" id="family" aria-labelledby="family-title">
+      <span class="motif reveal" aria-hidden="true">&#10022; &#10070; &#10022;</span>
+      <p class="eyebrow eyebrow--rose reveal" style="--reveal-order: 1" data-i18n="family.eyebrow">With blessings and affection</p>
+      <h2 class="heading-title reveal" style="--reveal-order: 1" id="family-title" data-i18n="family.title">Family &amp; Well-Wishers</h2>
+      <div class="divider reveal" aria-hidden="true">&#10022;</div>
+      <div class="family-grid" data-component="family-grid">
+        <noscript><p class="heading-lead">Please enable JavaScript to see the family details.</p></noscript>
+      </div>
     </section>
   </main>
 
-  <!-- 3. Royal Heritage Footer (Closing Signature) -->
-  <footer class="footer">
-    <a class="mono reveal" href="#top" aria-label="Back to top">S<span class="amp">&amp;</span>A</a>
-    <p class="reveal reveal-delay-1" data-i18n="footer_names">Suhani Khetan · Aayush Agarwal</p>
-    <div class="music-player" aria-label="Background music controls">
-      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn wedding music on or off">
-        <span class="music-toggle-icon" aria-hidden="true">♫</span>
-        <span id="music-toggle-label" class="sr-only" data-i18n="music_on">Turn wedding music on</span>
-      </button>
-      <audio id="folk-audio" autoplay loop muted preload="auto" playsinline>
-        <source src="assets/audio/wedding-background-music.mp3" type="audio/mpeg">
-      </audio>
-    </div>
-    <small class="reveal reveal-delay-2" data-i18n="footer_place">12 December 2026 · Jhunjhunu, Rajasthan</small>
+  <footer class="site-footer">
+    <a class="monogram" href="#top"><span aria-hidden="true">S<span class="monogram__amp">&amp;</span>A</span><span class="visually-hidden" data-i18n="nav.backToTop">Back to top</span></a>
+    <p class="site-footer__names" data-i18n="footer.names">Suhani Khetan · Aayush Agarwal</p>
+    <p class="site-footer__meta">
+      <span class="site-footer__meta-item">
+        <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <time datetime="2026-12-12" data-i18n="footer.date">12 December 2026</time>
+      </span>
+      <span class="site-footer__sep" aria-hidden="true">·</span>
+      <span class="site-footer__meta-item">
+        <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span data-i18n="footer.city">Jhunjhunu, Rajasthan</span>
+      </span>
+    </p>
+    <ul class="site-footer__links" role="list">
+      <li><a href="assets/calendar/wedding.ics" download="suhani-aayush-wedding.ics"><svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="footer.calendar">Add all ceremonies to your calendar</span></a></li>
+    </ul>
+    <button class="motion-toggle" type="button" role="switch" aria-checked="true" data-component="motion-toggle">
+      <span class="motion-toggle__track" aria-hidden="true"><span class="motion-toggle__thumb"></span></span>
+      <span class="motion-toggle__label" data-i18n="motion.label">Animations</span>
+      <span class="motion-toggle__state" aria-hidden="true" data-motion-state>On</span>
+    </button>
   </footer>
+
+  <button class="music-toggle" type="button" data-component="music-toggle" aria-controls="wedding-music" aria-pressed="false" aria-label="Play wedding music" title="Play wedding music">
+    <span class="music-toggle__disc" aria-hidden="true">
+      <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      <svg class="music-toggle__icon music-toggle__icon--pause" viewBox="0 0 24 24" fill="currentColor" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </span>
+  </button>
+  <audio id="wedding-music" loop preload="none" playsinline>
+    <source src="assets/audio/wedding-music.webm" type="audio/webm; codecs=opus">
+    <source src="assets/audio/wedding-music.mp3" type="audio/mpeg">
+  </audio>
 </body>
 </html>

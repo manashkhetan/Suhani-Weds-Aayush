@@ -1,0 +1,14 @@
+/** ds-allow-hardcode: design-token definition file (raw values belong here and only here)
+ * Layer tokens: one named z-index per stacking role.
+ */
+:root {
+  --layer-behind: -1;
+  --layer-base: 0;
+  --layer-raised: 2;
+  --layer-overlay: 25;
+  --layer-nav: 100;
+  --layer-floating: 120;
+  --layer-menu: 150;
+  --layer-dialog: 1000;
+  --layer-skip-link: 1100;
+}

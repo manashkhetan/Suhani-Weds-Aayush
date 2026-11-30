@@ -1,0 +1,55 @@
+/**
+ * Component: sacred invocation — Ganesha emblem, mantra and shloka.
+ * API: --shloka-size and --mantra-size let a parent scale the lines (e.g. a compact hero).
+ */
+.invocation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.invocation__emblem {
+  width: var(--size-emblem-w);
+  height: var(--size-emblem-h);
+  object-fit: contain;
+  filter: drop-shadow(var(--glow-gold-md)) drop-shadow(var(--glow-gold-lg));
+  animation: invocation-float var(--duration-ambient) var(--ease-standard) infinite;
+}
+
+.invocation__mantra {
+  margin-block: var(--space-1) var(--space-2);
+  color: var(--color-text-gold);
+  font-family: var(--font-family-sanskrit);
+  font-size: var(--mantra-size, var(--font-size-xl));
+  font-weight: var(--font-weight-semibold);
+  text-shadow: var(--shadow-text);
+}
+
+.invocation__shloka {
+  width: fit-content;
+  max-width: 44rem;
+  padding: var(--space-2) var(--space-fluid-md);
+  border-block: var(--size-border-hairline) solid var(--color-border-gold);
+  color: var(--color-text-gold);
+  font-family: var(--font-family-sanskrit);
+  font-size: var(--shloka-size, var(--font-size-xl));
+  line-height: var(--line-height-base);
+  text-shadow: var(--shadow-text);
+}
+
+.invocation__shloka-line {
+  display: block;
+}
+
+@keyframes invocation-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(-1 * var(--space-1-5))); }
+}
+
+@media (max-width: 760px) {
+  .invocation__shloka {
+    max-width: 22rem;
+    font-size: var(--font-size-md);
+  }
+}

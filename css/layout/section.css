@@ -1,0 +1,50 @@
+/**
+ * Layout: page sections and content containers.
+ * A section is a full-bleed band; .container constrains its content.
+ */
+.section {
+  --section-inline: var(--space-section-inline);  /* children may bleed with calc(-1 * var(--section-inline)) */
+  position: relative;
+  padding: var(--space-section-block) var(--section-inline);
+  text-align: center;
+}
+
+.section--light {
+  background: linear-gradient(135deg, var(--color-surface-soft), var(--color-surface-warm));
+  border-block: var(--size-border-hairline) solid var(--color-border-gold-subtle);
+}
+
+.section--dark {
+  background: var(--color-surface-dark);
+  color: var(--color-text-on-dark);
+}
+
+.section--family {
+  background:
+    radial-gradient(circle at 10% 20%, var(--color-overlay-gold-wash), transparent 35%),
+    radial-gradient(circle at 90% 80%, var(--color-overlay-gold-wash), transparent 35%),
+    linear-gradient(135deg, var(--color-surface-soft) 0%, var(--color-surface-page) 50%, var(--color-surface-warm) 100%);
+  border-block: var(--size-border-hairline) solid var(--color-border-gold-subtle);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max, var(--size-content-max));
+  margin-inline: auto;
+}
+
+.container--wide { --container-max: var(--size-content-wide); }
+.container--text { --container-max: var(--size-content-text); }
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--stack-gap, var(--space-fluid-md));
+}
+
+@media (max-width: 600px) {
+  .section--dark {
+    --section-inline: var(--space-3);
+  }
+}

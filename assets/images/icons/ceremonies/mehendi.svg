@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#f5d99d" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Hand with a henna motif</title>
+  <style>.f { fill: currentColor; stroke: none; }</style>
+  <path d="M9 21v-4.8l-2.7-3.4a1.2 1.2 0 0 1 1.9-1.5L10 13V6.3a1.25 1.25 0 0 1 2.5 0V11"/>
+  <path d="M12.5 11V4.8a1.25 1.25 0 0 1 2.5 0V11M15 11V5.8a1.25 1.25 0 0 1 2.5 0V11"/>
+  <path d="M17.5 11V7.8a1.25 1.25 0 0 1 2.5 0V15c0 3.3-2.5 6-6 6H9"/>
+  <circle cx="14.6" cy="15.6" r="1.4"/>
+  <circle class="f" cx="14.6" cy="12.9" r=".55"/><circle class="f" cx="17.2" cy="15.6" r=".55"/>
+  <circle class="f" cx="14.6" cy="18.3" r=".55"/><circle class="f" cx="12" cy="15.6" r=".55"/>
+</svg>

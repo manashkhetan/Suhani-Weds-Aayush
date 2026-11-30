@@ -1,0 +1,23 @@
+/**
+ * Utilities: scroll reveal and small single-purpose helpers.
+ * Reveal only hides content once JavaScript has marked the document with .js.
+ */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition: opacity var(--duration-reveal) var(--ease-out-expo), transform var(--duration-reveal) var(--ease-out-expo);
+  transition-delay: calc(var(--reveal-order, 0) * var(--reveal-stagger));
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.u-mt-lg {
+  margin-top: var(--space-fluid-lg);
+}
+
+.u-nowrap {
+  white-space: nowrap;
+}

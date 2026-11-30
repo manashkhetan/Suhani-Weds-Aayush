@@ -1,0 +1,101 @@
+/**
+ * Component: countdown — four units that switch to a message on and after the day.
+ * The data-state attribute ("counting" | "today" | "after") drives what is shown.
+ */
+.countdown {
+  container: countdown / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: var(--space-fluid-lg);
+}
+
+.countdown__units {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.countdown__unit {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-fluid-sm) var(--space-2) var(--space-3);
+  border: var(--size-border-hairline) solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-tile);
+}
+
+.countdown__unit::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--size-border-accent);
+  background: linear-gradient(90deg, var(--color-accent-rose), var(--color-accent));
+  opacity: 0.25;
+}
+
+.countdown__value {
+  display: block;
+  color: var(--color-text-heading);
+  font-family: var(--font-family-numerals);
+  font-size: var(--font-size-numeral);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-numeral);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.countdown__label {
+  display: block;
+  margin-top: var(--space-1-5);
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-3xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+}
+
+html[lang="hi"] .countdown__label {
+  font-size: var(--font-size-sm);
+}
+
+.countdown__message {
+  display: none;
+  max-width: 35rem;
+  margin: 0 auto;
+  color: var(--color-text-heading);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-message);
+}
+
+.countdown[data-state="today"] .countdown__units,
+.countdown[data-state="after"] .countdown__units {
+  display: none;
+}
+
+.countdown[data-state="today"] .countdown__message--today,
+.countdown[data-state="after"] .countdown__message--after {
+  display: block;
+}
+
+@container countdown (min-width: 30rem) {
+  .countdown__units {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-fluid-sm);
+  }
+}
+
+/* Interaction: tiles rise and their accent bar warms on hover */
+.countdown__unit::before { transition: opacity var(--duration-base) var(--ease-standard), height var(--duration-base) var(--ease-out-expo); }
+
+@media (hover: hover) {
+  .countdown__unit:hover { transform: translateY(var(--lift-md)); border-color: var(--color-accent); box-shadow: var(--shadow-card-light-hover); }
+  .countdown__unit:hover::before { opacity: 1; height: calc(var(--size-border-accent) + var(--space-0-5)); }
+}

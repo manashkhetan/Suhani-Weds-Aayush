@@ -1,0 +1,41 @@
+/** ds-allow-hardcode: design-token definition file (raw values belong here and only here)
+ * Sizing tokens: content widths, touch targets, icons and fixed component dimensions.
+ *
+ * Breakpoints: CSS custom properties cannot be used inside @media / @container, so the
+ * reference values live here as documentation and are written literally in queries:
+ *   --bp-phone: 600px   --bp-tablet: 760px   --bp-laptop: 992px   --bp-wide: 1440px
+ * Components adapt to their own width with container queries; only page-level layout
+ * (nav, hero) uses viewport media queries.
+ */
+:root {
+  --size-content-narrow: 36rem;    /* 576 */
+  --size-content-text: 45rem;      /* 720 — readable line length */
+  --size-content-medium: 60rem;    /* 960 */
+  --size-content-wide: 69rem;      /* 1100 */
+  --size-content-max: 78rem;       /* 1250 */
+
+  --size-touch-min: 2.75rem;       /* 44 — comfortable tap target */
+  --size-touch-compact: 2.5rem;    /* 40 */
+  --size-touch-floor: 1.5rem;      /* 24 — WCAG 2.2 minimum */
+
+  --size-icon-xs: 0.8125rem;       /* 13 */
+  --size-icon-sm: 1rem;            /* 16 */
+  --size-icon-md: 1.5rem;          /* 24 */
+
+  --size-emblem-w: clamp(4.5rem, 3rem + 1vw + 3vmin, 7.875rem);
+  --size-emblem-h: clamp(5.25rem, 3.5rem + 1.2vw + 3.5vmin, 9.125rem);
+
+  --size-music-button: 3.125rem;   /* 50 */
+  --size-music-disc: 2.25rem;      /* 36 */
+
+  --size-carousel-arrow: clamp(2.5rem, 2.2rem + 0.8vw, 3.125rem);
+  --size-dot: 0.5rem;
+  --size-dot-active: 1.375rem;
+
+  --size-border-hairline: 1px;
+  --size-border-thin: 1.5px;
+  --size-border-accent: 3px;
+
+  --size-motif-line: clamp(1.75rem, 3.5vw, 2.625rem);
+  --size-hero-min: 47.5rem;        /* 760 */
+}

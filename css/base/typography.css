@@ -1,0 +1,51 @@
+/**
+ * Base typography and the Hindi (Devanagari) language switch.
+ */
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-relaxed);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-normal);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Numerals stay Latin, lining and tabular in both languages. */
+time,
+.numerals {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---- Hindi: swap active families; Devanagari must never be letter-spaced ---- */
+html[lang="hi"] {
+  --font-display: var(--font-family-display-hi);
+  --font-body: var(--font-family-body-hi);
+}
+
+html[lang="hi"] body,
+html[lang="hi"] body * {
+  letter-spacing: normal !important;
+}
+
+html[lang="hi"] [data-case="upper"],
+html[lang="hi"] .is-uppercase {
+  text-transform: none !important;
+}
+
+[lang="sa"] {
+  font-family: var(--font-family-sanskrit);
+  letter-spacing: normal;
+}

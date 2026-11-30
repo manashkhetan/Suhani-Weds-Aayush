@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#f5d99d" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Dholak drum</title>
+  <style>.f { fill: currentColor; stroke: none; }</style>
+  <ellipse cx="5.2" cy="12" rx="1.7" ry="4.2"/>
+  <path d="M5.2 7.8C8 7.1 16 7.1 18.8 7.8M5.2 16.2c2.8.7 10.8.7 13.6 0"/>
+  <ellipse cx="18.8" cy="12" rx="1.7" ry="4.2"/>
+  <path d="M7.2 8.1 9.6 15.9 12 8 14.4 15.9 16.8 8.1"/>
+</svg>

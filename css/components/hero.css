@@ -1,0 +1,177 @@
+/**
+ * Component: hero — full-viewport opening with backdrop image, gold frame,
+ * couple names, date and venue. Backdrop image is set per breakpoint via custom properties.
+ */
+.hero {
+  --hero-image: url("../../assets/images/hero/wedding-hero-1672.webp");
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: max(var(--size-hero-min), 100svh);
+  color: var(--color-text-on-dark);
+  background: var(--color-surface-dark);
+  text-align: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-behind);
+  background:
+    linear-gradient(90deg, var(--color-overlay-hero-edge) 0%, var(--color-overlay-hero-center) 50%, var(--color-overlay-hero-edge) 100%),
+    var(--hero-image) center / cover no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: var(--hero-frame-inset, var(--space-4));
+  z-index: var(--layer-behind);
+  border: var(--size-border-hairline) solid var(--color-border-gold);
+  pointer-events: none;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-fluid-lg);
+  width: 100%;
+  max-width: var(--size-content-medium);
+  padding: var(--space-24) var(--space-5) var(--space-20);
+  animation: hero-rise var(--duration-reveal) var(--ease-out-expo) both;
+}
+
+.hero__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.hero__date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0 auto var(--space-2);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-normal);
+  text-shadow: var(--shadow-text);
+}
+
+.hero__place {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: min(100%, 40rem);
+  margin-block: var(--space-2) var(--space-6);
+  padding: var(--space-2) var(--space-fluid-sm);
+  border: var(--size-border-hairline) solid var(--color-border-gold);
+  background: var(--color-overlay-dark-panel);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-widest);
+  line-height: var(--line-height-base);
+  text-transform: uppercase;
+  text-shadow: var(--shadow-text-crisp);
+  text-wrap: balance;
+}
+
+.hero__icon {
+  flex: 0 0 auto;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--color-accent-light);
+}
+
+html[lang="hi"] .hero__place {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero__cta {
+  animation: hero-float var(--duration-float) var(--ease-standard) infinite;
+}
+
+@media (hover: hover) {
+  .hero__cta:hover { animation-play-state: paused; }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(var(--reveal-distance)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--space-1-5)); }
+}
+
+/* Phones */
+@media (max-width: 760px) {
+  .hero {
+    --hero-image: url("../../assets/images/hero/wedding-hero-960.webp");
+    --hero-frame-inset: var(--space-2);
+  }
+
+  .hero__inner {
+    gap: var(--space-6);
+    padding: var(--space-24) var(--space-4) var(--space-12);
+  }
+
+  .hero__date {
+    padding: var(--space-1-5) var(--space-3-5);
+    border: var(--size-border-hairline) solid var(--color-border-gold);
+    border-radius: var(--radius-pill);
+    background: var(--color-overlay-dark-panel);
+    font-size: var(--font-size-lg);
+  }
+
+  .hero__place {
+    font-size: var(--font-size-2xs);
+    letter-spacing: var(--letter-spacing-wider);
+  }
+
+  .hero__cta {
+    border-radius: var(--radius-pill);
+  }
+}
+
+/* Short screens & landscape phones: keep the names near the fold */
+@media (max-height: 960px) and (min-width: 761px), (orientation: landscape) and (max-height: 560px) {
+  .hero {
+    --couple-name-scale: 10cqi;
+    min-height: 100svh;
+  }
+
+  .hero__inner {
+    gap: var(--space-5);
+    padding-block: var(--space-20) var(--space-12);
+  }
+}
+
+/* Short laptop screens (around 800px tall): a tighter tier so the action stays above the fold */
+@media (max-height: 820px) and (min-width: 761px) {
+  .hero {
+    --couple-name-scale: 8cqi;
+    --size-emblem-w: 4rem;
+    --size-emblem-h: 4.75rem;
+    --shloka-size: var(--font-size-md);
+    --mantra-size: var(--font-size-lg);
+  }
+
+  .hero__inner {
+    gap: var(--space-3);
+    padding-block: var(--space-20) var(--space-8);
+  }
+
+  .hero__place { margin-block: var(--space-1) var(--space-3); }
+}

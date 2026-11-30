@@ -1,0 +1,153 @@
+/**
+ * Component: couple — the bride's side and the groom's side, joined by an ampersand knot.
+ * Always two sides: wide containers give each side room for its family lines;
+ * narrow containers scale the names to the container (cqi) and keep both sides in view.
+ * API: --couple-name-scale (default 13cqi) lets a parent shrink or grow the names.
+ */
+.couple {
+  container: couple / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-2);
+  width: min(100%, var(--size-content-medium));
+  margin: var(--space-2) auto var(--space-fluid-sm);
+}
+
+.couple__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-width: 0;
+  padding: var(--space-4) var(--space-3);
+  border: var(--size-border-hairline) solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-surface-darkest) 86%, transparent), color-mix(in srgb, var(--color-surface-darker) 78%, transparent));
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+  box-shadow: var(--shadow-inset-highlight), var(--shadow-md);
+  text-shadow: var(--shadow-text-crisp);
+  transition: transform var(--duration-base) var(--ease-out-expo), border-color var(--duration-base) var(--ease-standard),
+    background var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-out-expo), opacity var(--duration-base) var(--ease-standard);
+}
+
+.couple__side--bride { align-items: flex-end; text-align: end; }
+.couple__side--groom { align-items: flex-start; text-align: start; }
+
+.couple__role {
+  padding: var(--space-0-5) var(--space-2-5);
+  border: var(--size-border-hairline) solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-accent-light) 14%, transparent);
+  color: var(--color-text-gold-strong);
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+html[lang="hi"] .couple__role { font-size: var(--font-size-xs); text-transform: none; }
+
+.couple__name {
+  position: relative;
+  color: var(--color-text-on-dark-warm);
+  font-family: var(--font-display);
+  font-size: clamp(var(--font-size-2xl), var(--couple-name-scale, 13cqi), var(--font-size-5xl));
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  letter-spacing: 0;
+  text-shadow: var(--shadow-text-strong);
+}
+
+html[lang="hi"] .couple__name { font-weight: var(--font-weight-semibold); line-height: var(--line-height-display-hi); }
+
+/* A gold rule draws under the name when its side is hovered or tapped */
+.couple__name::after {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(-1 * var(--space-1));
+  inset-inline: 0;
+  height: var(--size-border-thin);
+  background: linear-gradient(90deg, transparent, var(--color-accent-light), transparent);
+  transform: scaleX(0);
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.couple__parents {
+  margin-top: var(--space-1);
+  color: var(--color-text-on-dark-warm);
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-base);
+  text-wrap: balance;
+}
+
+.couple__grandparents {
+  color: var(--color-text-gold);
+  font-size: var(--font-size-2xs);
+  line-height: var(--line-height-base);
+  text-wrap: balance;
+}
+
+/* Knot */
+.couple__knot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-accent-light);
+}
+
+.couple__line {
+  width: var(--size-border-hairline);
+  flex: 1;
+  max-height: var(--space-12);
+  background: linear-gradient(180deg, transparent, var(--color-border-gold-strong), transparent);
+}
+
+.couple__amp {
+  font-family: var(--font-family-display-en);
+  font-size: clamp(var(--font-size-xl), 8cqi, var(--font-size-4xl));
+  font-style: italic;
+  line-height: var(--line-height-compact);
+  text-shadow: var(--glow-gold-md);
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+/* Interaction */
+@media (hover: hover) {
+  .couple__side:hover {
+    transform: translateY(var(--lift-md));
+    border-color: var(--color-border-gold-strong);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--color-surface-darkest) 92%, transparent), color-mix(in srgb, var(--color-surface-card-dark) 84%, transparent));
+    box-shadow: var(--shadow-inset-highlight), var(--shadow-lg), var(--glow-gold-md);
+  }
+
+  .couple__side:hover .couple__name::after { transform: scaleX(1); }
+  .couple:has(.couple__side:hover) .couple__side:not(:hover) { opacity: 0.72; }
+  .couple:has(.couple__side--bride:hover) .couple__amp { transform: translateX(calc(-1 * var(--space-1))) rotate(-6deg); }
+  .couple:has(.couple__side--groom:hover) .couple__amp { transform: translateX(var(--space-1)) rotate(6deg); }
+}
+
+.couple__side:active { transform: scale(var(--press-scale-soft)); }
+.couple__side:active .couple__name::after { transform: scaleX(1); }
+
+/* Narrow containers: tighter panels, the knot shrinks to the ampersand */
+@container couple (max-width: 34rem) {
+  .couple__side { padding: var(--space-3) var(--space-2); gap: var(--space-1); }
+  .couple__line { display: none; }
+  .couple__parents { font-size: var(--font-size-xs); }
+  .couple__grandparents { font-size: var(--font-size-3xs); }
+}
+
+/* Wide containers: generous panels */
+@container couple (min-width: 48rem) {
+  .couple__knot { padding-inline: var(--space-3); }
+  .couple__side { padding: var(--space-5) var(--space-fluid-md); }
+  .couple__parents { font-size: var(--font-size-md); }
+  .couple__grandparents { font-size: var(--font-size-xs); }
+}

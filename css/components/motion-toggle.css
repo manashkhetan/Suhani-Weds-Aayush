@@ -1,0 +1,55 @@
+/**
+ * Component: animations on/off switch (footer).
+ */
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-height: var(--size-touch-min);
+  margin-top: var(--space-3);
+  padding: var(--space-1-5) var(--space-4) var(--space-1-5) var(--space-2);
+  border: var(--size-border-hairline) solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-surface-darker) 60%, transparent);
+  color: var(--color-text-gold);
+  font-size: var(--font-size-sm);
+}
+
+.motion-toggle__track {
+  position: relative;
+  width: calc(var(--size-touch-floor) * 1.75);
+  height: var(--size-touch-floor);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-accent-light) 18%, transparent);
+  border: var(--size-border-hairline) solid var(--color-border-gold);
+  transition: background-color var(--duration-base) var(--ease-out-expo);
+}
+
+.motion-toggle__thumb {
+  position: absolute;
+  inset-block-start: var(--space-0-5);
+  inset-inline-start: var(--space-0-5);
+  width: calc(var(--size-touch-floor) - var(--space-1) - var(--size-border-hairline) * 2);
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  background: var(--color-text-on-dark-muted);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-base) var(--ease-out-expo), background-color var(--duration-base) var(--ease-standard);
+}
+
+.motion-toggle[aria-checked="true"] .motion-toggle__track { background: var(--color-accent-light); }
+.motion-toggle[aria-checked="true"] .motion-toggle__thumb {
+  background: var(--color-surface-darker);
+  transform: translateX(calc(var(--size-touch-floor) * 0.75));
+}
+
+.motion-toggle__state {
+  min-width: 2.5em;
+  color: var(--color-text-on-dark);
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+@media (hover: hover) {
+  .motion-toggle:hover { border-color: var(--color-accent-light); color: var(--color-text-on-dark); }
+}

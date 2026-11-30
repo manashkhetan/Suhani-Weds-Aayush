@@ -1,0 +1,97 @@
+/**
+ * Component: section heading — motif, eyebrow, title and lead paragraph.
+ * Works on light or dark surfaces via the .section--dark context.
+ */
+.motif {
+  display: block;
+  color: var(--color-text-gold-deep);
+  font-size: var(--font-size-xl);
+  letter-spacing: var(--letter-spacing-motif);
+  user-select: none;
+}
+
+.section--dark .motif,
+.on-dark .motif {
+  color: var(--color-accent);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-fluid-xs);
+  width: fit-content;
+  margin: 0 auto var(--space-fluid-xs);
+  color: var(--color-text-gold);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: var(--size-motif-line);
+  height: var(--size-border-hairline);
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.eyebrow--rose {
+  color: var(--color-text-accent);
+}
+
+html[lang="hi"] .eyebrow {
+  font-size: var(--font-size-md);
+}
+
+.heading-title {
+  margin-block-start: var(--space-3-5);
+  color: var(--color-text-heading);
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-snug);
+}
+
+.section--dark .heading-title {
+  color: var(--color-text-on-dark-warm);
+}
+
+html[lang="hi"] .heading-title {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-display-hi);
+}
+
+.heading-lead {
+  max-width: var(--size-content-text);
+  margin: var(--space-fluid-sm) auto 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-loose);
+}
+
+.section--dark .heading-lead {
+  color: var(--color-text-on-dark-soft);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: var(--space-fluid-sm) auto var(--space-fluid-lg);
+  color: var(--color-text-gold-deep);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  width: var(--size-motif-line);
+  height: var(--size-border-hairline);
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.divider::after {
+  background: linear-gradient(90deg, currentColor, transparent);
+}

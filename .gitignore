@@ -12,3 +12,7 @@ Desktop.ini
 # Editor directories
 .vscode/
 .idea/
+
+# Local tooling
+.claude/
+.impeccable/

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#f5d99d" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Two rings with a diamond</title>
+  <style>.f { fill: currentColor; stroke: none; }</style>
+  <circle cx="9" cy="15" r="5"/>
+  <circle cx="15" cy="15" r="5"/>
+  <path d="M7 7.6 9 5l2 2.6L9 10z"/>
+  <path d="M7 7.6h4"/>
+</svg>

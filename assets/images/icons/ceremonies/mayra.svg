@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#f5d99d" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Bandhani chunri for the Mayra</title>
+  <style>.f { fill: currentColor; stroke: none; }</style>
+  <path d="M3 7.5h18L12 20.5z"/>
+  <path d="M5.1 10.5h13.8"/>
+  <circle class="f" cx="9" cy="13" r=".7"/><circle class="f" cx="12" cy="13" r=".7"/><circle class="f" cx="15" cy="13" r=".7"/>
+  <circle class="f" cx="10.5" cy="15.6" r=".7"/><circle class="f" cx="13.5" cy="15.6" r=".7"/>
+  <circle class="f" cx="12" cy="18" r=".7"/>
+</svg>

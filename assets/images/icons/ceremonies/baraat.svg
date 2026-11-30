@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#f5d99d" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Decorated ghodi for the Baraat</title>
+  <style>.f { fill: currentColor; stroke: none; }</style>
+  <path d="M7.3 21v-4.3c0-2.1-1.1-3.3-2.3-4.6-.9-1.1-.4-2.6.9-2.9l3.2-.7L11 4.8l1.3 2.6c3.7.3 6.5 3.5 6.5 7.4V21"/>
+  <path d="M12.3 7.4c.4-1.8 1.7-3.1 3.3-3.5-.2 1.6-1.2 3-2.6 3.8M5.5 11.6l5.4 1.1"/>
+  <circle class="f" cx="9.2" cy="10.4" r=".7"/>
+</svg>

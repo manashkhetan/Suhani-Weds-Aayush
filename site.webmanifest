@@ -1,0 +1,12 @@
+{
+  "name": "Suhani & Aayush · Wedding Invitation",
+  "short_name": "Suhani & Aayush",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#20040e",
+  "theme_color": "#20040e",
+  "icons": [
+    { "src": "assets/images/favicons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/images/favicons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

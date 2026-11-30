@@ -1,0 +1,83 @@
+/**
+ * Component: site footer — monogram, couple's names, date and place.
+ */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-14) var(--space-5) calc(var(--space-12) + var(--size-music-button) + env(safe-area-inset-bottom));
+  border-top: var(--size-border-hairline) solid var(--color-border-gold-subtle);
+  background: var(--color-surface-footer);
+  color: var(--color-text-gold);
+  text-align: center;
+}
+
+.site-footer .monogram {
+  font-size: var(--font-size-monogram-lg);
+}
+
+.site-footer__names {
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5) var(--space-2-5);
+  color: var(--color-text-footer-small);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.site-footer__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.site-footer__icon {
+  flex: 0 0 auto;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  color: var(--color-accent);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-min);
+  color: var(--color-text-gold);
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .site-footer__links a:hover { color: var(--color-text-on-dark); }
+}
+
+html[lang="hi"] .site-footer__names {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+html[lang="hi"] .site-footer__meta {
+  font-size: var(--font-size-md);
+}
