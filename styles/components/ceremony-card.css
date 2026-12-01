@@ -1,0 +1,156 @@
+/* Ceremony card: the painting inside a cusped haveli arch, then the ceremony's details.
+ * Portrait screens: a tall card, painting on top.
+ * Landscape screens (when the card has room): painting on the left, details on the right.
+ * Coloured by its own data-theme (--tone). Fills whatever slot it is given. */
+.ceremony-card {
+  position: relative; /* contains its own visually-hidden labels inside the scrolling track */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: var(--line-hair) solid var(--c-line-night);
+  border-top: var(--line-accent) solid var(--tone);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--tone-wash), transparent 60%),
+    linear-gradient(160deg, var(--c-night-3), var(--c-night-2) 80%);
+  color: var(--c-on-night);
+  box-shadow: var(--shadow-night-md);
+  --hover-accent: var(--tone);
+  --hover-shadow: var(--shadow-night-lg);
+}
+
+.ceremony-card__visual {
+  display: grid;
+  place-items: center;
+  padding: var(--flow-md) var(--flow-md) var(--space-2);
+}
+
+.ceremony-card__arch {
+  /* Portrait: as wide as 15rem, but shorter screens get a smaller arch so more of the card fits */
+  width: min(100%, 15rem, max(9rem, calc((100svh - 26rem) * 0.714)));
+  aspect-ratio: 5 / 7;
+  padding: var(--space-1);
+  background: linear-gradient(140deg, var(--c-gold-bright), var(--c-gold-deep) 50%, var(--c-gold));
+  -webkit-mask: url("../../assets/images/art/haveli-arch.svg") center / 100% 100% no-repeat;
+  mask: url("../../assets/images/art/haveli-arch.svg") center / 100% 100% no-repeat;
+}
+
+/* The frame is the arch-shaped window inside the gold outline. The painting can zoom inside
+ * it, and the frame's mask clips it, so the outline is never covered. */
+.ceremony-card__frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-night-0);
+  -webkit-mask: url("../../assets/images/art/haveli-arch.svg") center / 100% 100% no-repeat;
+  mask: url("../../assets/images/art/haveli-arch.svg") center / 100% 100% no-repeat;
+}
+
+.ceremony-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 60%;
+  transition: transform var(--dur-hover-slow) var(--ease-hover);
+}
+
+.ceremony-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--flow-md) var(--flow-md);
+  text-align: center;
+}
+
+.ceremony-card__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  border: var(--line-hair) solid var(--tone);
+  border-radius: var(--radius-pill);
+  color: var(--c-gold-on-night);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+:lang(hi) .ceremony-card__kind { font-size: var(--text-xs); text-transform: none; }
+
+.ceremony-card__icon { --icon: var(--size-icon-md); color: var(--tone); stroke-width: 1.6; }
+
+.ceremony-card__title {
+  color: var(--c-on-night-strong);
+  font-size: var(--display-sm);
+  line-height: var(--leading-snug);
+}
+
+.ceremony-card__line {
+  margin-top: calc(-1 * var(--space-2));
+  color: var(--c-on-night-soft);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: var(--leading-snug);
+}
+:lang(hi) .ceremony-card__line { font-family: var(--font-body); font-size: var(--text-md); font-style: normal; }
+
+.ceremony-card__facts {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--line-hair) solid var(--c-line-night);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c-night-0) 45%, transparent);
+  text-align: start;
+}
+
+.ceremony-card__fact { display: flex; align-items: flex-start; gap: var(--space-2); }
+.ceremony-card__fact .icon { margin-top: var(--space-1); color: var(--tone); }
+.ceremony-card__fact dd {
+  margin: 0;
+  color: var(--c-on-night-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.ceremony-card__about { color: var(--c-on-night-soft); font-size: var(--text-sm); }
+
+.ceremony-card__map { margin-top: auto; }
+
+/* Hover (border, glow, lift) comes from the shared .hover-card; the painting also zooms gently */
+@media (hover: hover) {
+  .ceremony-card:hover .ceremony-card__image { transform: scale(1.06); }
+}
+
+.ceremony-card:focus-within { border-color: var(--tone); }
+
+/* Landscape: two parts, once the card is wide enough */
+@media (orientation: landscape) {
+  @container slot (min-width: 32rem) {
+    .ceremony-card { flex-direction: row; }
+
+    .ceremony-card__visual {
+      flex: 0 0 38%;
+      padding: var(--flow-sm);
+      border-inline-end: var(--line-hair) solid var(--c-line-night);
+    }
+
+    .ceremony-card__arch { width: auto; height: clamp(11rem, 56svh, 24rem); max-width: 100%; }
+
+    .ceremony-card__body {
+      align-items: flex-start;
+      justify-content: center;
+      padding: var(--flow-md);
+      text-align: start;
+    }
+
+    .ceremony-card__facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+    .ceremony-card__map { margin-top: var(--space-1); }
+  }
+}

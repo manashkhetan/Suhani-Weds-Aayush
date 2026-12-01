@@ -1,0 +1,46 @@
+/* Shared card hover, used by the bride and groom cards, the ceremony cards and the family cards.
+ * On hover: the whole border takes the card's accent colour, a soft glow of the same colour
+ * spreads around it, and the card rises a little. Everything eases in and out smoothly.
+ *
+ * Each card sets:
+ *   --hover-accent   border and glow colour (gold, or the ceremony's own tone)
+ *   --hover-shadow   the card's raised shadow (night or day surface)
+ * Loaded last in the components layer so it applies on top of each card's own rest state. */
+.hover-card {
+  transition:
+    transform var(--dur-hover) var(--ease-hover),
+    border-color var(--dur-hover) var(--ease-hover),
+    box-shadow var(--dur-hover) var(--ease-hover);
+}
+
+@media (hover: hover) {
+  .hover-card:hover {
+    transform: translateY(var(--lift-card));
+    border-color: var(--hover-accent);
+    box-shadow:
+      var(--hover-shadow, var(--shadow-lg)),
+      0 0 var(--glow-card) color-mix(in srgb, var(--hover-accent) 45%, transparent);
+  }
+}
+
+/* Keyboard focus inside a card shows the same accent border (no lift) */
+.hover-card:focus-within { border-color: var(--hover-accent); }
+
+/* Touch: a quick, gentle press */
+.hover-card:active {
+  transition-duration: var(--dur-press);
+  transform: translateY(var(--lift-card)) scale(var(--press-soft));
+}
+
+@media (hover: none) {
+  .hover-card:active { transform: scale(var(--press-soft)); }
+}
+
+/* Cards that also fade in on scroll keep their staggered fade */
+.hover-card.reveal {
+  transition:
+    opacity var(--dur-reveal) var(--ease-out) calc(var(--i, 0) * var(--stagger)),
+    transform var(--dur-hover) var(--ease-hover),
+    border-color var(--dur-hover) var(--ease-hover),
+    box-shadow var(--dur-hover) var(--ease-hover);
+}

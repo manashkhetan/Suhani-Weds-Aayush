@@ -1,0 +1,9 @@
+/* ds-allow-hardcode: corner radii. */
+:root {
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+}

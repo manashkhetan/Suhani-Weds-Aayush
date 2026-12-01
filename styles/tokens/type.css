@@ -1,0 +1,63 @@
+/* ds-allow-hardcode: typography tokens — families, weights and the fluid size scale.
+ * Text sizes grow with the viewport width; display sizes grow with the SMALLER of width
+ * and height (vmin), so a landscape phone does not get laptop-sized headings.
+ * Every step has a rem floor and ceiling, so browser text zoom always applies.
+ */
+:root {
+  --font-display-latin: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body-latin: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display-deva: "Noto Serif Devanagari", "Gotu", serif;
+  --font-body-deva: "Noto Sans Devanagari", "DM Sans", sans-serif;
+  --font-sacred: "Gotu", "Noto Serif Devanagari", serif;
+
+  --font-display: var(--font-display-latin);
+  --font-body: var(--font-body-latin);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Text steps (width-driven) */
+  --text-2xs: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  --text-xs: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-md: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.1875rem, 1.08rem + 0.55vw, 1.5rem);
+
+  /* Display steps (width + height driven) */
+  --display-sm: clamp(1.375rem, 1rem + 1.4vmin, 1.875rem);
+  --display-md: clamp(1.625rem, 1.05rem + 2.4vmin, 2.5rem);
+  --display-lg: clamp(2rem, 1rem + 4vmin, 3.75rem);
+  --display-xl: clamp(2.5rem, 1rem + 6.5vmin, 5.5rem);
+  --display-numeral: clamp(2.25rem, 1.2rem + 4vmin, 3.75rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-heading: 1.25;
+  --leading-body: 1.6;
+  --leading-deva: 1.45;
+  --leading-deva-body: 1.75;
+
+  --tracking-normal: 0;
+  --tracking-label: 0.08em;
+  --tracking-caps: 0.14em;
+  --tracking-caps-wide: 0.2em;
+
+  --measure: 62ch;
+  --measure-narrow: 44ch;
+}
+
+/* Hindi: Devanagari families, taller lines, no letter-spacing (it breaks conjuncts) */
+:root:lang(hi) {
+  --font-display: var(--font-display-deva);
+  --font-body: var(--font-body-deva);
+  --leading-tight: var(--leading-deva);
+  --leading-snug: var(--leading-deva);
+  --leading-heading: var(--leading-deva);
+  --leading-body: var(--leading-deva-body);
+  --tracking-label: 0;
+  --tracking-caps: 0;
+  --tracking-caps-wide: 0;
+}

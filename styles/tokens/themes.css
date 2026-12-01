@@ -1,0 +1,12 @@
+/* Ceremony themes: each ceremony card sets data-theme and inherits its jewel tone.
+ * --tone is the accent; --tone-wash is its translucent glow. */
+[data-theme] { --tone-wash: color-mix(in srgb, var(--tone) 22%, transparent); }
+[data-theme="ganesh-pooja"] { --tone: var(--jewel-saffron); }
+[data-theme="mangal-paath"] { --tone: var(--jewel-rose); }
+[data-theme="mehendi"] { --tone: var(--jewel-henna); }
+[data-theme="engagement"] { --tone: var(--jewel-peacock); }
+[data-theme="sangeet"] { --tone: var(--jewel-lavender); }
+[data-theme="mayra"] { --tone: var(--jewel-chunri); }
+[data-theme="haldi"] { --tone: var(--jewel-turmeric); }
+[data-theme="baraat"] { --tone: var(--jewel-marigold); }
+[data-theme="wedding"] { --tone: var(--jewel-sindoor); }

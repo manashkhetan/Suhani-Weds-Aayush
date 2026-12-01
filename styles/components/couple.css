@@ -1,0 +1,101 @@
+/* Couple: the bride's side and the groom's side, joined by an ampersand.
+ * Always two sides, side by side, at every width: names scale with the component's own
+ * width (cqi), family lines wrap. Hover or tap a side to bring it forward. */
+.couple {
+  container: couple / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+}
+
+.couple__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: clamp(0.75rem, 3cqi, 2rem) clamp(0.625rem, 3cqi, 2.25rem);
+  border: var(--line-hair) solid var(--c-line-night-strong);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c-night-0) 84%, transparent), color-mix(in srgb, var(--c-night-2) 76%, transparent));
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: var(--shadow-inset), var(--shadow-night-md);
+  --hover-accent: var(--c-gold-bright);
+  --hover-shadow: var(--shadow-inset), var(--shadow-night-lg);
+}
+
+.couple__side--bride { align-items: flex-end; text-align: end; }
+.couple__side--groom { align-items: flex-start; text-align: start; }
+
+.couple__role {
+  padding: var(--space-1) var(--space-3);
+  border: var(--line-hair) solid var(--c-line-night-strong);
+  border-radius: var(--radius-pill);
+  color: var(--c-gold-on-night);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+:lang(hi) .couple__role { font-size: var(--text-xs); text-transform: none; }
+
+.couple__name {
+  position: relative;
+  color: var(--c-on-night-strong);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 11cqi, 5.5rem);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  text-shadow: var(--text-shadow-night);
+}
+
+.couple__name::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--space-1));
+  height: var(--line-thin);
+  background: linear-gradient(90deg, transparent, var(--c-gold-bright), transparent);
+  transform: scaleX(0);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.couple__parents {
+  color: var(--c-on-night);
+  font-family: var(--font-display);
+  font-size: clamp(0.875rem, 0.7rem + 1cqi, 1.1875rem);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.couple__elders {
+  color: var(--c-gold-on-night-soft);
+  font-size: clamp(0.75rem, 0.66rem + 0.6cqi, 0.9375rem);
+  line-height: 1.45;
+}
+
+.couple__knot {
+  display: grid;
+  place-items: center;
+  padding-inline: clamp(0.25rem, 2cqi, 1.5rem);
+  color: var(--c-gold-bright);
+}
+
+.couple__amp {
+  font-family: var(--font-display-latin);
+  font-size: clamp(1.5rem, 7cqi, 3.5rem);
+  font-style: italic;
+  line-height: 1;
+  text-shadow: var(--glow-gold);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* Hover (border, glow, lift) comes from the shared .hover-card; these are the couple's own touches */
+@media (hover: hover) {
+  .couple__side:hover .couple__name::after { transform: scaleX(1); }
+  .couple:has(.couple__side--bride:hover) .couple__amp { transform: rotate(-8deg); }
+  .couple:has(.couple__side--groom:hover) .couple__amp { transform: rotate(8deg); }
+}
+
+.couple__side:active .couple__name::after { transform: scaleX(1); }

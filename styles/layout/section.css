@@ -1,0 +1,21 @@
+/* Sections: full-bleed bands. .on-night / .on-day set the surface and its text colours. */
+.section {
+  position: relative;
+  padding: var(--section-pad) var(--gutter);
+}
+
+.on-night { background: var(--c-night-1); color: var(--c-on-night); }
+.on-day { background: var(--c-day-1); color: var(--c-on-day); }
+
+.section--ceremonies {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, var(--c-gold-wash), transparent 70%),
+    var(--c-night-1);
+}
+
+.section--family {
+  background:
+    radial-gradient(circle at 0% 0%, var(--c-gold-wash), transparent 40%),
+    radial-gradient(circle at 100% 100%, var(--c-gold-wash), transparent 40%),
+    var(--c-day-1);
+}

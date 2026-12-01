@@ -1,0 +1,43 @@
+/* Shared interaction feel: every control eases, dips when pressed, and shows a ripple
+ * from the touch point (scripts/behaviors/press.js). Hover styles live inside
+ * @media (hover: hover) in each component so touch screens never get stuck states. */
+a, button, [role="switch"] {
+  touch-action: manipulation;
+  transition:
+    color var(--dur-hover) var(--ease-hover),
+    background-color var(--dur-hover) var(--ease-hover),
+    border-color var(--dur-hover) var(--ease-hover),
+    box-shadow var(--dur-hover) var(--ease-hover),
+    transform var(--dur-hover) var(--ease-hover),
+    opacity var(--dur-hover) var(--ease-hover);
+}
+
+[data-press] { position: relative; overflow: hidden; isolation: isolate; }
+[data-press]:active { transition-duration: var(--dur-press); transform: scale(var(--press)); }
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  width: var(--ripple-size, 4rem);
+  height: var(--ripple-size, 4rem);
+  border-radius: var(--radius-round);
+  background: var(--c-ripple);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple var(--dur-slow) var(--ease-out) forwards;
+}
+
+@keyframes ripple {
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* Reveal on scroll: only once reveal.js is running (a failed script never hides content) */
+html.reveal-ready[data-motion="on"] .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+}
+.reveal {
+  transition:
+    opacity var(--dur-reveal) var(--ease-out) calc(var(--i, 0) * var(--stagger)),
+    transform var(--dur-reveal) var(--ease-out) calc(var(--i, 0) * var(--stagger));
+}

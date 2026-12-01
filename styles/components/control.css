@@ -1,0 +1,68 @@
+/* Shared control feel for buttons and button-like links:
+ * .btn, .icon-btn, .lang-switch, .contact.
+ *
+ * Instead of snapping the background from one colour to another, a fill layer (::before)
+ * grows and fades in from the centre while the text colour, border and shadow ease along
+ * with it, and the control rises slightly. Releasing reverses it just as softly.
+ * Pressing is quick and small, so taps still feel immediate.
+ *
+ * Each control sets:
+ *   --fill        the hover fill (colour or gradient)
+ *   --fill-ink    the text colour on that fill
+ *   --fill-line   the border colour on hover (defaults to the fill colour)
+ */
+:where(.btn, .icon-btn, .lang-switch, .contact) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color var(--dur-hover) var(--ease-hover),
+    border-color var(--dur-hover) var(--ease-hover),
+    box-shadow var(--dur-hover) var(--ease-hover),
+    transform var(--dur-hover) var(--ease-hover);
+}
+
+:where(.btn, .icon-btn, .lang-switch, .contact)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fill, var(--c-gold-bright));
+  opacity: 0;
+  transform: scale(0.55);
+  transition:
+    opacity var(--dur-hover) var(--ease-hover),
+    transform var(--dur-hover) var(--ease-hover);
+}
+
+:where(.btn, .icon-btn, .lang-switch, .contact) .icon {
+  transition: transform var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover);
+}
+
+@media (hover: hover) {
+  :where(.btn, .icon-btn, .lang-switch, .contact):not(:disabled):hover {
+    color: var(--fill-ink, var(--c-on-day));
+    border-color: var(--fill-line, transparent);
+    transform: translateY(var(--lift));
+  }
+
+  :where(.btn, .icon-btn, .lang-switch, .contact):not(:disabled):hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  :where(.btn, .icon-btn, .lang-switch, .contact):not(:disabled):hover .icon { color: inherit; }
+}
+
+/* Press: quick and small; the release eases back with the hover timing */
+:where(.btn, .icon-btn, .lang-switch, .contact):not(:disabled):active {
+  transition-duration: var(--dur-press);
+  transform: scale(var(--press));
+}
+
+:where(.btn, .icon-btn, .lang-switch, .contact):not(:disabled):active::before {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: var(--dur-press);
+}

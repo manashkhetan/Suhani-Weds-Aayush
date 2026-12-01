@@ -1,0 +1,23 @@
+/* Invitation: the welcome text, a blessing line, the countdown and a link onward. */
+.invitation {
+  display: grid;
+  justify-items: center;
+  gap: var(--flow-sm);
+  text-align: center;
+}
+
+.invitation__body {
+  max-width: var(--measure);
+  color: var(--c-on-day-soft);
+  font-size: var(--text-lg);
+}
+
+.invitation__blessing {
+  color: var(--c-gold-on-day);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-style: italic;
+}
+:lang(hi) .invitation__blessing { font-style: normal; }
+
+.invitation .btn { margin-top: var(--flow-xs); }

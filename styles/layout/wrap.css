@@ -1,0 +1,7 @@
+/* Width wrappers and a vertical flow helper. */
+.wrap { width: 100%; max-width: var(--wrap, var(--wrap-wide)); margin-inline: auto; }
+.wrap--text { --wrap: var(--wrap-text); }
+.wrap--mid { --wrap: var(--wrap-mid); }
+
+.flow > * + * { margin-block-start: var(--flow, var(--flow-sm)); }
+.center { text-align: center; }

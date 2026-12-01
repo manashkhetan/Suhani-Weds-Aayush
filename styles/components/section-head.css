@@ -1,0 +1,31 @@
+/* Section heading block: ornament, kicker (small label), title, lead paragraph. */
+.section-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--flow-xs);
+  text-align: center;
+}
+
+.kicker {
+  color: var(--c-wine-on-day);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps-wide);
+  text-transform: uppercase;
+}
+:lang(hi) .kicker { font-size: var(--text-sm); text-transform: none; }
+.on-night .kicker { color: var(--c-gold-on-night); }
+
+.section-title {
+  color: var(--c-wine-on-day);
+  font-size: var(--display-lg);
+  line-height: var(--leading-snug);
+}
+.on-night .section-title { color: var(--c-on-night-strong); }
+
+.section-lead {
+  max-width: var(--measure);
+  color: var(--c-on-day-soft);
+  font-size: var(--text-lg);
+}
+.on-night .section-lead { color: var(--c-on-night-soft); }

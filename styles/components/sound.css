@@ -1,0 +1,40 @@
+/* Sound: the floating play / pause button for the background music (bottom-right). */
+.sound {
+  position: fixed;
+  inset-inline-end: max(var(--space-4), env(safe-area-inset-right));
+  inset-block-end: max(var(--space-4), env(safe-area-inset-bottom));
+  z-index: var(--z-floating);
+  display: grid;
+  place-items: center;
+  width: var(--size-sound);
+  height: var(--size-sound);
+  border: var(--line-thin) solid var(--c-line-night-strong);
+  border-radius: var(--radius-round);
+  background: var(--c-night-glass);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: var(--shadow-night-md);
+}
+
+.sound__disc {
+  display: grid;
+  place-items: center;
+  width: var(--size-sound-disc);
+  height: var(--size-sound-disc);
+  border-radius: var(--radius-round);
+  background: linear-gradient(135deg, var(--c-gold-bright), var(--c-gold));
+  color: var(--c-night-1);
+}
+
+.sound__icon { width: var(--size-icon-md); height: var(--size-icon-md); fill: currentColor; }
+.sound__icon--pause { display: none; }
+.sound[aria-pressed="true"] .sound__icon--play { display: none; }
+.sound[aria-pressed="true"] .sound__icon--pause { display: block; }
+
+/* While playing, a slow halo breathes around the button */
+html[data-motion="on"] .sound[aria-pressed="true"] { animation: halo var(--dur-breathe) var(--ease-in-out) infinite; }
+@keyframes halo { 50% { box-shadow: var(--shadow-night-md), var(--glow-gold); } }
+
+@media (hover: hover) {
+  .sound:hover { border-color: var(--c-gold-bright); transform: translateY(var(--lift)); box-shadow: var(--shadow-night-lg), var(--glow-gold); }
+}

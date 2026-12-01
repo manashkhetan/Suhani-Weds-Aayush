@@ -1,0 +1,51 @@
+/**
+ * Stylesheet entry. Cascade layers fix the order once, so specificity never fights it:
+ * reset < tokens < base < layout < components < utilities.
+ * Every value a component uses comes from /tokens; nothing below tokens holds a raw colour or size.
+ */
+@layer reset, tokens, base, layout, components, utilities;
+
+@import url("base/reset.css") layer(reset);
+
+@import url("tokens/palette.css") layer(tokens);
+@import url("tokens/color.css") layer(tokens);
+@import url("tokens/type.css") layer(tokens);
+@import url("tokens/space.css") layer(tokens);
+@import url("tokens/size.css") layer(tokens);
+@import url("tokens/shape.css") layer(tokens);
+@import url("tokens/depth.css") layer(tokens);
+@import url("tokens/motion.css") layer(tokens);
+@import url("tokens/themes.css") layer(tokens);
+
+@import url("base/document.css") layer(base);
+@import url("base/type.css") layer(base);
+@import url("base/a11y.css") layer(base);
+@import url("base/interaction.css") layer(base);
+
+@import url("layout/section.css") layer(layout);
+@import url("layout/wrap.css") layer(layout);
+
+@import url("components/icon.css") layer(components);
+@import url("components/button.css") layer(components);
+@import url("components/chip.css") layer(components);
+@import url("components/ornament.css") layer(components);
+@import url("components/section-head.css") layer(components);
+@import url("components/header.css") layer(components);
+@import url("components/lang-switch.css") layer(components);
+@import url("components/hero.css") layer(components);
+@import url("components/invocation.css") layer(components);
+@import url("components/couple.css") layer(components);
+@import url("components/invitation.css") layer(components);
+@import url("components/countdown.css") layer(components);
+@import url("components/schedule.css") layer(components);
+@import url("components/day-rail.css") layer(components);
+@import url("components/ceremony-card.css") layer(components);
+@import url("components/family.css") layer(components);
+@import url("components/contact.css") layer(components);
+@import url("components/footer.css") layer(components);
+@import url("components/switch.css") layer(components);
+@import url("components/sound.css") layer(components);
+@import url("components/control.css") layer(components);
+@import url("components/hover-card.css") layer(components);
+
+@import url("utilities/utilities.css") layer(utilities);

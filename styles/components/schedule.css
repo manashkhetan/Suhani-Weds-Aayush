@@ -1,0 +1,157 @@
+/* Ceremony schedule: one band per day, top to bottom. Each day holds a horizontal,
+ * snap-scrolling track of its ceremonies. On wide containers the day heading sits in a
+ * left column and stays in view while its cards pass. */
+.schedule {
+  container: schedule / inline-size;
+  width: 100%;
+  max-width: var(--wrap-wide);
+  margin: var(--flow-lg) auto 0;
+}
+
+.days { margin: 0; }
+
+.day {
+  padding-block: var(--flow-lg);
+  border-top: var(--line-hair) solid var(--c-line-night);
+  scroll-margin-top: calc(var(--header-h) + var(--rail-h, 4.5rem));
+}
+.day:first-child { border-top: 0; }
+
+.day__inner { display: grid; gap: var(--flow-sm); }
+
+.day__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title controls" "meta controls";
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.day__title {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--c-on-night-strong);
+}
+
+.day__num {
+  color: var(--c-gold-on-night);
+  font-family: var(--font-display-latin);
+  font-size: var(--display-numeral);
+  font-weight: var(--weight-medium);
+  line-height: 0.9;
+}
+
+.day__label { display: grid; line-height: 1.25; }
+.day__month { font-size: var(--text-xl); }
+.day__weekday {
+  color: var(--c-on-night-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
+.day__meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.day__count { color: var(--c-on-night-muted); font-size: var(--text-sm); }
+
+.day__when { --icon: var(--size-icon-xs); padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
+.day__when.chip--today { animation: glow var(--dur-breathe) var(--ease-in-out) infinite; }
+
+@keyframes glow { 50% { box-shadow: var(--glow-gold); } }
+
+.day__controls { grid-area: controls; display: flex; gap: var(--space-2); }
+
+/* Track */
+.day__viewport { position: relative; min-width: 0; container: track / inline-size; }
+
+.day__track {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-gold-deep) transparent;
+  padding: var(--space-2) var(--space-1) var(--space-4);
+  border-radius: var(--radius-lg);
+}
+
+.day__cards { display: flex; gap: var(--flow-sm); margin: 0; }
+
+.day__slot {
+  display: flex;
+  flex: 0 0 min(86cqi, 23rem);
+  scroll-snap-align: start;
+  container: slot / inline-size;
+}
+
+/* A day with one ceremony: centred, nothing to scroll */
+.day__slot:only-child { flex-basis: min(100%, 26rem); margin-inline: auto; }
+
+/* Edge fades say "there is more this way" */
+.day__viewport::before,
+.day__viewport::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: var(--z-raised);
+  width: var(--space-8);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+.day__viewport::before { inset-inline-start: 0; background: linear-gradient(90deg, var(--c-night-1), transparent); }
+.day__viewport::after { inset-inline-end: 0; background: linear-gradient(270deg, var(--c-night-1), transparent); }
+.day__viewport.can-back::before,
+.day__viewport.can-forward::after { opacity: 1; }
+
+/* Landscape screens: wide two-part cards need wider slots */
+@media (orientation: landscape) {
+  .day__slot { flex-basis: min(92cqi, 46rem); }
+  .day__slot:only-child { flex-basis: min(100%, 52rem); }
+}
+
+/* Wide containers: the date column sits on the left and stays in view */
+@container schedule (min-width: 60rem) {
+  .day__inner {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--flow-lg);
+    align-items: start;
+  }
+
+  .day__head {
+    position: sticky;
+    top: calc(var(--header-h) + var(--rail-h, 4.5rem) + var(--space-6));
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "meta" "controls";
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .day__title { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  .day__meta { flex-direction: column; align-items: flex-start; }
+}
+
+/* Short screens: headings scroll normally, so sticky layers never pile up */
+@media (max-height: 31.25rem) {
+  .day__head { position: static; }
+}
+
+/* Pinned days (more cards than fit): the day stays on screen while the page scrolls
+ * through --travel extra pixels, and schedule.js turns that scroll into sideways movement.
+ * --pin-top is set by script: under the rail, or bottom-aligned when the day is taller
+ * than the screen. */
+/* The spacer is real content (not padding), because a sticky element can only travel
+ * inside its parent's content box. */
+.day.is-pinned::after { content: ""; display: block; height: var(--travel); }
+.day.is-pinned .day__inner { position: sticky; top: var(--pin-top); }
+.day.is-pinned .day__head { position: static; }
+.day.is-pinned .day__track { scroll-snap-type: none; }

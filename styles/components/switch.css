@@ -1,0 +1,46 @@
+/* Switch: an on/off toggle (role="switch"). The track fills gold when on. */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-tap);
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-2);
+  border: var(--line-hair) solid var(--c-line-night);
+  border-radius: var(--radius-pill);
+  color: var(--c-on-night);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.switch__track {
+  position: relative;
+  width: var(--size-switch-w);
+  height: var(--size-switch-h);
+  border: var(--line-hair) solid var(--c-line-night-strong);
+  border-radius: var(--radius-pill);
+  background: var(--c-night-3);
+  transition: background-color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard);
+}
+
+.switch__thumb {
+  position: absolute;
+  inset-block: var(--size-switch-gap);
+  inset-inline-start: var(--size-switch-gap);
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
+  background: var(--c-on-night-muted);
+  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-standard);
+}
+
+.switch[aria-checked="true"] .switch__track { background: var(--c-gold-bright); border-color: var(--c-gold-bright); }
+.switch[aria-checked="true"] .switch__thumb {
+  background: var(--c-night-1);
+  transform: translateX(calc(var(--size-switch-w) - var(--size-switch-h)));
+}
+.switch[aria-checked="true"] .switch__thumb:dir(rtl) {
+  transform: translateX(calc(var(--size-switch-h) - var(--size-switch-w)));
+}
+
+@media (hover: hover) {
+  .switch:hover { border-color: var(--c-line-night-strong); color: var(--c-on-night-strong); }
+}

@@ -1,0 +1,30 @@
+/* ds-allow-hardcode: motion tokens. Animations follow the visitor's footer switch
+ * (html[data-motion]); see base/a11y.css. */
+:root {
+  --dur-none: 0.01ms;
+  --dur-zero: 0s;
+  --dur-instant: 90ms;
+  --stagger: 80ms;
+  --dur-fast: 180ms;
+  --dur-base: 300ms;
+  --dur-slow: 560ms;
+  --dur-reveal: 760ms;
+  --dur-glide: 620ms;
+  --dur-breathe: 2.4s;
+
+  /* Hover and release: long, soft, decelerating; press: quick */
+  --dur-hover: 420ms;
+  --dur-hover-slow: 900ms;
+  --dur-press: 110ms;
+  --ease-hover: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --lift: -3px;
+  --lift-card: -6px;
+  --nudge: 3px;
+  --press: 0.97;
+  --press-soft: 0.99;
+  --reveal-shift: 18px;
+}

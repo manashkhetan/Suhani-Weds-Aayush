@@ -1,0 +1,22 @@
+/* Ornament: a small gold diamond between two fading hairlines, drawn in CSS. */
+.ornament {
+  display: grid;
+  place-items: center;
+  width: min(11rem, 60%);
+  height: var(--space-3);
+  margin-inline: auto;
+  color: var(--c-gold-deep);
+  background:
+    linear-gradient(90deg, transparent, currentColor 42%, transparent 42%, transparent 58%, currentColor 58%, transparent)
+    center / 100% var(--line-hair) no-repeat;
+}
+
+.ornament::before {
+  content: "";
+  width: var(--space-2);
+  height: var(--space-2);
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.ornament--night { color: var(--c-gold); }

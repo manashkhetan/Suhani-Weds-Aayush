@@ -1,0 +1,79 @@
+/* Hero: the opening screen. A responsive <img> backdrop under a shade, a gold frame,
+ * then the invocation, the couple, the date and venue, and one action.
+ * Fills at least the screen; on short screens the content simply scrolls. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding:
+    calc(var(--header-h) + var(--flow-md)) var(--gutter)
+    calc(var(--flow-lg) + env(safe-area-inset-bottom));
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-hero-shade);
+}
+
+/* Gold frame */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: clamp(0.5rem, 1.5vmin, 1.25rem);
+  z-index: -1;
+  border: var(--line-hair) solid var(--c-line-night-strong);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--flow-md);
+  width: 100%;
+  max-width: var(--wrap-mid);
+}
+
+html[data-motion="on"] .hero__inner > * { animation: hero-in var(--dur-reveal) var(--ease-out) both; }
+html[data-motion="on"] .hero__inner > :nth-child(2) { animation-delay: calc(1 * var(--stagger)); }
+html[data-motion="on"] .hero__inner > :nth-child(3) { animation-delay: calc(2 * var(--stagger)); }
+html[data-motion="on"] .hero__inner > :nth-child(4) { animation-delay: calc(3 * var(--stagger)); }
+html[data-motion="on"] .hero__inner > :nth-child(5) { animation-delay: calc(4 * var(--stagger)); }
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(var(--reveal-shift)); }
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+.hero__cta .icon { animation: nudge var(--dur-breathe) var(--ease-in-out) infinite; }
+@keyframes nudge { 50% { transform: translateY(var(--nudge)); } }
+
+/* Short, wide screens (landscape phones, short laptops): tighter rhythm */
+@media (max-height: 50rem) and (orientation: landscape) {
+  .hero__inner { gap: var(--flow-sm); }
+}

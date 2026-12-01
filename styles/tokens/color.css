@@ -1,0 +1,61 @@
+/* ds-allow-hardcode: semantic colour tokens (mix ratios are part of the definition).
+ * Two surfaces: "night" (wine, light text) and "day" (ivory, dark text).
+ * Every text/background pair here was checked for at least 4.5:1 contrast.
+ */
+:root {
+  /* Night surfaces */
+  --c-night-0: var(--wine-950);
+  --c-night-1: var(--wine-900);
+  --c-night-2: var(--wine-850);
+  --c-night-3: var(--wine-800);
+  --c-night-raise: var(--wine-700);
+  --c-night-glass: color-mix(in srgb, var(--wine-900) 98%, transparent);
+  --c-night-veil: color-mix(in srgb, var(--wine-950) 72%, transparent);
+
+  /* Day surfaces */
+  --c-day-0: var(--ivory-0);
+  --c-day-1: var(--ivory-50);
+  --c-day-2: var(--ivory-100);
+  --c-day-3: var(--ivory-200);
+
+  /* Text on night */
+  --c-on-night: var(--ivory-100);
+  --c-on-night-strong: var(--ivory-0);
+  --c-on-night-soft: color-mix(in srgb, var(--ivory-100) 84%, var(--wine-900));
+  --c-on-night-muted: color-mix(in srgb, var(--ivory-100) 70%, var(--wine-900));
+  --c-gold-on-night: var(--gold-300);
+  --c-gold-on-night-soft: var(--gold-400);
+
+  /* Text on day */
+  --c-on-day: var(--ink-900);
+  --c-on-day-soft: var(--ink-700);
+  --c-on-day-muted: var(--ink-600);
+  --c-wine-on-day: var(--wine-600);
+  --c-gold-on-day: var(--gold-800);
+
+  /* Accents */
+  --c-gold: var(--gold-500);
+  --c-gold-bright: var(--gold-300);
+  --c-gold-deep: var(--gold-700);
+  --c-wine: var(--wine-600);
+
+  /* Lines */
+  --c-line-night: color-mix(in srgb, var(--gold-400) 26%, transparent);
+  --c-line-night-strong: color-mix(in srgb, var(--gold-400) 55%, transparent);
+  --c-line-day: color-mix(in srgb, var(--gold-700) 24%, transparent);
+  --c-line-day-strong: color-mix(in srgb, var(--gold-700) 50%, transparent);
+
+  /* Overlays */
+  --c-hero-shade: linear-gradient(180deg,
+    color-mix(in srgb, var(--wine-950) 70%, transparent) 0%,
+    color-mix(in srgb, var(--wine-950) 30%, transparent) 38%,
+    color-mix(in srgb, var(--wine-950) 52%, transparent) 72%,
+    var(--wine-900) 100%);
+  --c-gold-wash: color-mix(in srgb, var(--gold-400) 16%, transparent);
+  --c-gold-glow: color-mix(in srgb, var(--gold-400) 38%, transparent);
+  --c-focus: var(--gold-400);
+  --c-focus-on-day: var(--wine-600);
+  --c-ripple: color-mix(in srgb, var(--ivory-0) 32%, transparent);
+  --c-shadow: color-mix(in srgb, var(--black) 40%, transparent);
+  --c-shadow-soft: color-mix(in srgb, var(--wine-900) 14%, transparent);
+}

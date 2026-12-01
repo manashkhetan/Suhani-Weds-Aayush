@@ -1,0 +1,17 @@
+/* Typographic defaults. Headings use the display family; sizes come from components. */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+:lang(hi) h1, :lang(hi) h2, :lang(hi) h3, :lang(hi) h4 { font-weight: var(--weight-semibold); }
+
+p { text-wrap: pretty; }
+
+[lang="sa"] { font-family: var(--font-sacred); letter-spacing: 0; }
+[lang="hi"] { letter-spacing: 0; }
+
+/* Numerals line up in counters and dates */
+.nums { font-variant-numeric: lining-nums tabular-nums; }

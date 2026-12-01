@@ -1,0 +1,31 @@
+/* ds-allow-hardcode: component and layout sizes. */
+:root {
+  --size-tap: 2.75rem;
+  --size-tap-sm: 2.5rem;
+  --size-icon-xs: 0.875rem;
+  --size-icon-sm: 1rem;
+  --size-icon-md: 1.25rem;
+  --size-icon-lg: 1.5rem;
+  --size-emblem: clamp(3.5rem, 2.5rem + 6vmin, 6.5rem);
+  --size-sound: 3.25rem;
+  --size-sound-disc: 2.5rem;
+  --size-switch-w: 2.75rem;
+  --size-switch-h: 1.5rem;
+  --size-switch-gap: 2px;
+
+  --wrap-text: 44rem;
+  --wrap-mid: 64rem;
+  --wrap-wide: 76rem;
+
+  --line-hair: 1px;
+  --line-thin: 1.5px;
+  --line-accent: 3px;
+  --focus-ring: 3px;
+  --focus-gap: 3px;
+
+  /* Space between the pinned ceremony day and the rail / screen edge */
+  --pin-gap: 1rem;
+
+  /* Set at runtime by the header component */
+  --header-h: 4rem;
+}

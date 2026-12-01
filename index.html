@@ -1,260 +1,213 @@
 <!doctype html>
-<html lang="en" data-asset-base="assets/">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#20040e">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#20040e">
   <script>
-    // Before first paint: mark JS, and apply the visitor's animation choice (on unless they turned it off).
-    document.documentElement.classList.add('js');
-    try { document.documentElement.dataset.motion = localStorage.getItem('suhani-aayush-motion') === 'off' ? 'off' : 'on'; }
-    catch (e) { document.documentElement.dataset.motion = 'on'; }
+    /* Before first paint: scripts are on, and animations follow the visitor's saved choice (on by default). */
+    (function (d) {
+      d.classList.add('js');
+      var m = 'on';
+      try { if (localStorage.getItem('suhani-aayush-motion') === 'off') m = 'off'; } catch (e) {}
+      d.dataset.motion = m;
+    })(document.documentElement);
   </script>
 
-  <title>Suhani &amp; Aayush | Royal Rajasthani Wedding Invitation</title>
-  <meta name="description" content="With the divine blessings of Lord Ganesha and our families, we joyfully invite you to the wedding celebration of Suhani Khetan &amp; Aayush Agarwal on 12 December 2026 at Agarsen Bhawan, Jhunjhunu, Rajasthan.">
-  <meta name="author" content="Khetan &amp; Agarwal Families">
-  <!-- A private family invitation: keep phone numbers and home address out of search engines. -->
+  <title>Suhani &amp; Aayush · Wedding Invitation · 12 December 2026</title>
+  <meta name="description" content="Suhani Khetan and Aayush Agarwal invite you to their wedding celebrations in Jhunjhunu, Rajasthan, from 6 to 12 December 2026.">
+  <!-- Private family invitation: phone numbers and a home address stay out of search engines. -->
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://manashkhetan.github.io/Suhani-Weds-Aayush/">
 
-  <!-- Link previews (WhatsApp / Facebook / X) need absolute URLs -->
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Suhani &amp; Aayush · Wedding Invitation">
+  <meta property="og:description" content="Nine ceremonies in Jhunjhunu, Rajasthan, 6 to 12 December 2026.">
   <meta property="og:url" content="https://manashkhetan.github.io/Suhani-Weds-Aayush/">
-  <meta property="og:site_name" content="Suhani &amp; Aayush Wedding">
-  <meta property="og:title" content="Suhani &amp; Aayush | Wedding Invitation · 12 December 2026">
-  <meta property="og:description" content="With the blessings of Lord Ganesha and our families, we invite you to celebrate the wedding of Suhani Khetan &amp; Aayush Agarwal in Jhunjhunu, Rajasthan.">
   <meta property="og:image" content="https://manashkhetan.github.io/Suhani-Weds-Aayush/assets/images/social/og-share.jpg">
-  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rajasthani palace wedding backdrop for Suhani &amp; Aayush">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:image:alt" content="A Rajasthani palace courtyard decorated for a wedding">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://manashkhetan.github.io/Suhani-Weds-Aayush/assets/images/social/og-share.jpg">
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/images/favicons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Gotu&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=Gotu&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Noto+Serif+Devanagari:wght@500;600&amp;display=swap">
 
-  <link rel="preload" as="image" type="image/webp" href="assets/images/hero/wedding-hero-960.webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="assets/images/hero/wedding-hero-1672.webp" media="(min-width: 761px)" fetchpriority="high">
-
-  <!-- Styles in cascade order: tokens → base → layout → components → utilities -->
-  <link rel="stylesheet" href="css/tokens/primitives.css">
-  <link rel="stylesheet" href="css/tokens/color.css">
-  <link rel="stylesheet" href="css/tokens/typography.css">
-  <link rel="stylesheet" href="css/tokens/spacing.css">
-  <link rel="stylesheet" href="css/tokens/sizing.css">
-  <link rel="stylesheet" href="css/tokens/shape.css">
-  <link rel="stylesheet" href="css/tokens/elevation.css">
-  <link rel="stylesheet" href="css/tokens/motion.css">
-  <link rel="stylesheet" href="css/tokens/layers.css">
-  <link rel="stylesheet" href="css/tokens/ceremony-themes.css">
-  <link rel="stylesheet" href="css/base/reset.css">
-  <link rel="stylesheet" href="css/base/global.css">
-  <link rel="stylesheet" href="css/base/typography.css">
-  <link rel="stylesheet" href="css/base/a11y.css">
-  <link rel="stylesheet" href="css/base/interaction.css">
-  <link rel="stylesheet" href="css/layout/section.css">
-  <link rel="stylesheet" href="css/components/section-heading.css">
-  <link rel="stylesheet" href="css/components/button.css">
-  <link rel="stylesheet" href="css/components/site-nav.css">
-  <link rel="stylesheet" href="css/components/lang-toggle.css">
-  <link rel="stylesheet" href="css/components/hero.css">
-  <link rel="stylesheet" href="css/components/invocation.css">
-  <link rel="stylesheet" href="css/components/couple.css">
-  <link rel="stylesheet" href="css/components/countdown.css">
-  <link rel="stylesheet" href="css/components/ceremony-schedule.css">
-  <link rel="stylesheet" href="css/components/ceremony-card.css">
-  <link rel="stylesheet" href="css/components/family-card.css">
-  <link rel="stylesheet" href="css/components/phone-link.css">
-  <link rel="stylesheet" href="css/components/music-toggle.css">
-  <link rel="stylesheet" href="css/components/site-footer.css">
-  <link rel="stylesheet" href="css/components/motion-toggle.css">
-  <link rel="stylesheet" href="css/utilities/utilities.css">
-
-  <script type="module" src="js/main.js"></script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    "name": "Wedding celebrations of Suhani Khetan & Aayush Agarwal",
-    "description": "Nine ceremonies, from Shree Ganesh Sthapana to the Saat Pheras, in Rajasthani tradition.",
-    "startDate": "2026-12-06T10:15:00+05:30",
-    "endDate": "2026-12-12T23:59:00+05:30",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-      "@type": "Place",
-      "name": "Agarsen Bhawan",
-      "address": { "@type": "PostalAddress", "addressLocality": "Jhunjhunu", "addressRegion": "Rajasthan", "postalCode": "333001", "addressCountry": "IN" }
-    },
-    "image": ["https://manashkhetan.github.io/Suhani-Weds-Aayush/assets/images/social/og-share.jpg"],
-    "organizer": { "@type": "Organization", "name": "Khetan & Agarwal Families" }
-  }
-  </script>
+  <link rel="stylesheet" href="styles/index.css">
+  <script type="module" src="scripts/main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#invitation" data-i18n="skip">Skip to invitation content</a>
+  <a class="skip-link" href="#invitation" data-t="skip">Skip to the invitation</a>
 
+  <header class="header" data-component="header">
+    <div class="header__bar">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">S<span class="brand__amp">&amp;</span>A</span>
+        <span class="sr-only" data-t="nav.home">Suhani &amp; Aayush, back to the top</span>
+      </a>
 
-  <!-- Site header: a direct child of <body> so the fixed bar stacks above every section -->
-  <header class="site-header">
-  <nav class="site-nav" data-component="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label: nav.label">
-    <a class="monogram" href="#top"><span aria-hidden="true">S<span class="monogram__amp">&amp;</span>A</span><span class="visually-hidden" data-i18n="nav.home">Suhani &amp; Aayush, back to top</span></a>
-    <div class="site-nav__actions">
-      <ul class="site-nav__links" id="site-nav-links">
-        <li><a class="site-nav__link" href="#invitation" data-i18n="nav.invitation">Invitation</a></li>
-        <li><a class="site-nav__link" href="#celebrations" data-i18n="nav.celebrations">Celebrations</a></li>
-        <li><a class="site-nav__link" href="#family" data-i18n="nav.family">Family Details</a></li>
-      </ul>
-      <button class="lang-toggle" type="button" data-component="lang-toggle">
-        <svg class="lang-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-        <span class="visually-hidden" data-i18n="lang.togglePrefix">Switch language:</span>
-        <span data-i18n="lang.toggle" lang="hi">हिन्दी</span>
-      </button>
-      <button class="site-nav__menu-toggle" type="button" data-nav-toggle aria-controls="site-nav-links" aria-expanded="false" aria-label="Open section menu">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <nav class="nav" aria-label="Sections" data-t-attr="aria-label:nav.label">
+        <button class="nav__toggle icon-btn" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle data-press>
+          <svg class="icon nav__icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon nav__icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          <span class="sr-only" data-nav-label data-t="nav.open">Open menu</span>
+        </button>
+        <ul class="nav__menu" id="nav-menu" role="list">
+          <li><a class="nav__link" href="#invitation" data-t="nav.invitation">Invitation</a></li>
+          <li><a class="nav__link" href="#ceremonies" data-t="nav.ceremonies">Ceremonies</a></li>
+          <li><a class="nav__link" href="#family" data-t="nav.family">Family</a></li>
+        </ul>
+      </nav>
+
+      <button class="lang-switch" type="button" data-component="lang-switch" data-press>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span class="lang-switch__text" lang="hi" data-lang-text>हिन्दी</span>
+        <span class="sr-only" data-t="lang.label">हिन्दी में पढ़ें · Read in Hindi</span>
       </button>
     </div>
-  </nav>
   </header>
 
   <main id="main">
-  <section class="hero" id="top" aria-label="Suhani &amp; Aayush">
+    <section class="hero on-night" id="top" aria-labelledby="hero-heading">
+      <img class="hero__backdrop" src="assets/images/hero/wedding-hero-1672.webp"
+           srcset="assets/images/hero/wedding-hero-960.webp 960w, assets/images/hero/wedding-hero-1672.webp 1672w"
+           sizes="100vw" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
 
-    <div class="hero__inner">
-      <div class="invocation">
-        <img class="invocation__emblem" src="assets/images/emblem/ganesh-emblem-320.webp" width="320" height="320" alt="Lord Ganesha golden devotional emblem" data-i18n-attr="alt: hero.emblemAlt" fetchpriority="high">
-        <p class="invocation__mantra" lang="sa">ॐ श्री गणेशाय नमः</p>
-        <p class="invocation__shloka" lang="sa">
-          <span class="invocation__shloka-line">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।</span>
-          <span class="invocation__shloka-line">निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</span>
-        </p>
-      </div>
+      <div class="hero__inner">
+        <div class="invocation">
+          <img class="invocation__emblem" src="assets/images/emblem/ganesh-emblem-320.webp" width="320" height="320" alt="Golden figure of Lord Ganesha" data-t-attr="alt:hero.emblemAlt">
+          <p class="invocation__mantra" lang="sa">ॐ श्री गणेशाय नमः</p>
+          <p class="invocation__shloka" lang="sa">
+            <span>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।</span>
+            <span>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</span>
+          </p>
+        </div>
 
-      <div class="hero__main">
-        <h1 class="visually-hidden" data-i18n="hero.title">Suhani &amp; Aayush</h1>
+        <h1 class="sr-only" id="hero-heading" data-t="hero.heading">Suhani &amp; Aayush</h1>
 
-        <div class="couple" role="group" aria-label="Families of the bride and groom" data-i18n-attr="aria-label: hero.lineageLabel">
-          <div class="couple__side couple__side--bride">
-            <p class="couple__role" data-i18n="hero.brideRole">The Bride</p>
-            <p class="couple__name" aria-hidden="true" data-i18n="hero.bride">Suhani</p>
-            <p class="couple__parents" data-i18n="hero.brideParents">Daughter of Smt. Manju &amp; Shri Sanjay Kumar Khetan</p>
-            <p class="couple__grandparents" data-i18n="hero.brideGrandparents">Granddaughter of Late Smt. Gayatri Devi &amp; Late Shri Hanuman Parsad Khetan</p>
+        <div class="couple" role="group" aria-label="The bride and the groom" data-t-attr="aria-label:hero.families">
+          <div class="couple__side couple__side--bride hover-card">
+            <p class="couple__role" data-t="hero.bride">The bride</p>
+            <p class="couple__name" aria-hidden="true" data-t="hero.brideName">Suhani</p>
+            <p class="couple__parents" data-t="hero.brideParents">Daughter of Smt. Manju &amp; Shri Sanjay Kumar Khetan</p>
+            <p class="couple__elders" data-t="hero.brideGrandparents">Granddaughter of Late Smt. Gayatri Devi &amp; Late Shri Hanuman Parsad Khetan</p>
           </div>
-          <div class="couple__knot" aria-hidden="true">
-            <span class="couple__line"></span>
-            <span class="couple__amp">&amp;</span>
-            <span class="couple__line"></span>
-          </div>
-          <div class="couple__side couple__side--groom">
-            <p class="couple__role" data-i18n="hero.groomRole">The Groom</p>
-            <p class="couple__name" aria-hidden="true" data-i18n="hero.groom">Aayush</p>
-            <p class="couple__parents" data-i18n="hero.groomParents">Son of Smt. Neelam &amp; Shri Sanjay Agarwal</p>
-            <p class="couple__grandparents" data-i18n="hero.groomGrandparents">Grandson of Smt. Vimla Devi &amp; Late Shri Jitendra Kumar Agarwal</p>
+          <div class="couple__knot" aria-hidden="true"><span class="couple__amp">&amp;</span></div>
+          <div class="couple__side couple__side--groom hover-card">
+            <p class="couple__role" data-t="hero.groom">The groom</p>
+            <p class="couple__name" aria-hidden="true" data-t="hero.groomName">Aayush</p>
+            <p class="couple__parents" data-t="hero.groomParents">Son of Smt. Neelam &amp; Shri Sanjay Agarwal</p>
+            <p class="couple__elders" data-t="hero.groomGrandparents">Grandson of Smt. Vimla Devi &amp; Late Shri Jitendra Kumar Agarwal</p>
           </div>
         </div>
 
-        <p class="hero__date">
-          <svg class="hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          <time datetime="2026-12-12" data-i18n="hero.date">Saturday, 12 December 2026</time>
-        </p>
-        <p class="hero__place">
-          <svg class="hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <span data-i18n="hero.place">Agarsen Bhawan · Jhunjhunu, Rajasthan</span>
-        </p>
-        <a class="btn hero__cta" href="#invitation"><span data-i18n="hero.cta">Discover our celebration</span> <span class="btn__icon" aria-hidden="true">&darr;</span></a>
+        <ul class="hero__facts" role="list">
+          <li class="chip chip--night">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>
+            <time datetime="2026-12-12" data-t="hero.date">Saturday, 12 December 2026</time>
+          </li>
+          <li class="chip chip--night">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span data-t="hero.venue">Agarsen Bhawan · Jhunjhunu, Rajasthan</span>
+          </li>
+        </ul>
+
+        <a class="btn btn--gold hero__cta" href="#invitation" data-press>
+          <span data-t="hero.cta">Read the invitation</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-    <section class="section section--light on-light" id="invitation" aria-labelledby="invitation-title">
-      <div class="container container--text">
-        <span class="motif reveal" aria-hidden="true">&#10022; &#10070; &#10022;</span>
-        <p class="eyebrow eyebrow--rose reveal" style="--reveal-order: 1" data-i18n="invitation.eyebrow">A sacred invitation</p>
-        <h2 class="heading-title reveal" style="--reveal-order: 1" id="invitation-title"><span data-i18n="invitation.title1">A celebration woven</span><br><span data-i18n="invitation.title2">with love.</span></h2>
-        <p class="heading-lead reveal" style="--reveal-order: 2" data-i18n="invitation.lead">With hearts full of joy and families full of blessings, we invite you to celebrate the beautiful beginning of Suhani and Aayush’s forever, surrounded by colour, music and the warmth of those we love.</p>
+    <section class="section on-day" id="invitation" aria-labelledby="invite-title">
+      <div class="wrap wrap--text invitation">
+        <div class="ornament reveal" aria-hidden="true"></div>
+        <p class="kicker reveal" data-t="invite.kicker">You are invited</p>
+        <h2 class="section-title reveal" id="invite-title" data-t="invite.title">Come and celebrate with us</h2>
+        <p class="invitation__body reveal" data-t="invite.body">Our families are coming together in Jhunjhunu for a week of prayers, music and old traditions, ending with the wedding of Suhani and Aayush. It would mean a great deal to have you there.</p>
+        <p class="invitation__blessing reveal" data-t="invite.blessing">With the blessings of Lord Ganesha and our elders</p>
 
-        <div class="countdown reveal" style="--reveal-order: 2" data-component="countdown" data-target="2026-12-12T00:00:00+05:30" data-state="counting" role="group" aria-labelledby="countdown-title">
-          <span class="motif" aria-hidden="true">&#10022; &#10070; &#10022;</span>
-          <p class="eyebrow eyebrow--rose" id="countdown-title" data-i18n="countdown.eyebrow">The royal day awaits</p>
-          <ul class="countdown__units" role="list" aria-label="Time remaining until the wedding day" data-i18n-attr="aria-label: countdown.label">
-            <li class="countdown__unit"><b class="countdown__value" data-unit="days">0</b><span class="countdown__label" data-i18n="countdown.days">Days</span></li>
-            <li class="countdown__unit"><b class="countdown__value" data-unit="hours">00</b><span class="countdown__label" data-i18n="countdown.hours">Hours</span></li>
-            <li class="countdown__unit"><b class="countdown__value" data-unit="minutes">00</b><span class="countdown__label" data-i18n="countdown.minutes">Minutes</span></li>
-            <li class="countdown__unit"><b class="countdown__value" data-unit="seconds">00</b><span class="countdown__label" data-i18n="countdown.seconds">Seconds</span></li>
-          </ul>
-          <p class="countdown__message countdown__message--today" data-i18n="countdown.today">Today is the day! Join us in blessing Suhani &amp; Aayush.</p>
-          <p class="countdown__message countdown__message--after" data-i18n="countdown.after">Suhani &amp; Aayush are now happily married. Thank you for your blessings.</p>
+        <div class="countdown reveal" data-component="countdown" role="group" aria-labelledby="count-title">
+          <h3 class="countdown__title" id="count-title" data-t="count.title">Until the wedding day</h3>
+          <ol class="countdown__units" role="list" aria-hidden="true">
+            <li class="countdown__unit"><span class="countdown__value nums" data-unit="days">0</span><span class="countdown__label" data-t="count.days">Days</span></li>
+            <li class="countdown__unit"><span class="countdown__value nums" data-unit="hours">00</span><span class="countdown__label" data-t="count.hours">Hours</span></li>
+            <li class="countdown__unit"><span class="countdown__value nums" data-unit="minutes">00</span><span class="countdown__label" data-t="count.minutes">Minutes</span></li>
+            <li class="countdown__unit"><span class="countdown__value nums" data-unit="seconds">00</span><span class="countdown__label" data-t="count.seconds">Seconds</span></li>
+          </ol>
+          <p class="sr-only" data-count-summary></p>
+          <p class="countdown__message" data-count-message hidden></p>
         </div>
 
-        <a class="btn btn--outline u-mt-lg reveal" href="#family"><span data-i18n="invitation.familyLink">Meet our family &amp; well-wishers</span> <span class="btn__icon" aria-hidden="true">&darr;</span></a>
+        <a class="btn btn--outline reveal" href="#ceremonies" data-press>
+          <span data-t="invite.toCeremonies">See the ceremonies</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
       </div>
     </section>
 
-    <section class="section section--dark on-dark" id="celebrations" aria-labelledby="celebrations-title">
-      <span class="motif reveal" aria-hidden="true">&#10022; &#10070; &#10022;</span>
-      <p class="eyebrow reveal" style="--reveal-order: 1" data-i18n="celebrations.eyebrow">Ceremonies &amp; Festivities</p>
-      <h2 class="heading-title reveal" style="--reveal-order: 1" id="celebrations-title" data-i18n="celebrations.title">The wedding festivities</h2>
-      <p class="heading-lead reveal" style="--reveal-order: 2" data-i18n="celebrations.lead">Nine cherished moments. One unforgettable celebration.</p>
-      <div class="ceremony-schedule" data-component="ceremony-schedule">
-        <noscript><p class="heading-lead">Please enable JavaScript to browse the nine ceremonies.</p></noscript>
+    <section class="section section--ceremonies on-night" id="ceremonies" aria-labelledby="cer-title">
+      <div class="wrap section-head">
+        <div class="ornament ornament--night reveal" aria-hidden="true"></div>
+        <p class="kicker reveal" data-t="cer.kicker">6 to 12 December</p>
+        <h2 class="section-title reveal" id="cer-title" data-t="cer.title">Nine ceremonies, five days</h2>
+        <p class="section-lead reveal" data-t="cer.lead">Each day has its own colour. Keep scrolling and every ceremony of the day slides past, one after another, before the next day begins.</p>
+      </div>
+      <div class="schedule" data-component="schedule">
+        <noscript><p class="section-lead" data-t="cer.noscript">The ceremony schedule needs JavaScript. In short: 6 December Ganesh Sthapana; 8 December Mangal Paath; 10 December Mehendi; 11 December Engagement and Sangeet; 12 December Mayra, Haldi, Baraat and the Wedding.</p></noscript>
       </div>
     </section>
 
-    <section class="section section--family on-light" id="family" aria-labelledby="family-title">
-      <span class="motif reveal" aria-hidden="true">&#10022; &#10070; &#10022;</span>
-      <p class="eyebrow eyebrow--rose reveal" style="--reveal-order: 1" data-i18n="family.eyebrow">With blessings and affection</p>
-      <h2 class="heading-title reveal" style="--reveal-order: 1" id="family-title" data-i18n="family.title">Family &amp; Well-Wishers</h2>
-      <div class="divider reveal" aria-hidden="true">&#10022;</div>
-      <div class="family-grid" data-component="family-grid">
-        <noscript><p class="heading-lead">Please enable JavaScript to see the family details.</p></noscript>
+    <section class="section section--family on-day" id="family" aria-labelledby="fam-title">
+      <div class="wrap section-head">
+        <div class="ornament reveal" aria-hidden="true"></div>
+        <p class="kicker reveal" data-t="fam.kicker">With love from</p>
+        <h2 class="section-title reveal" id="fam-title" data-t="fam.title">Our families</h2>
+        <p class="section-lead reveal" data-t="fam.lead">For directions, timings or anything else, please call any of us.</p>
+      </div>
+      <div class="family" data-component="family">
+        <noscript><p class="section-lead">The family list needs JavaScript. For anything, call Sanjay Kumar Khetan on <a href="tel:+919461248831">9461248831</a>.</p></noscript>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="monogram" href="#top"><span aria-hidden="true">S<span class="monogram__amp">&amp;</span>A</span><span class="visually-hidden" data-i18n="nav.backToTop">Back to top</span></a>
-    <p class="site-footer__names" data-i18n="footer.names">Suhani Khetan · Aayush Agarwal</p>
-    <p class="site-footer__meta">
-      <span class="site-footer__meta-item">
-        <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <time datetime="2026-12-12" data-i18n="footer.date">12 December 2026</time>
-      </span>
-      <span class="site-footer__sep" aria-hidden="true">·</span>
-      <span class="site-footer__meta-item">
-        <svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span data-i18n="footer.city">Jhunjhunu, Rajasthan</span>
-      </span>
-    </p>
-    <ul class="site-footer__links" role="list">
-      <li><a href="assets/calendar/wedding.ics" download="suhani-aayush-wedding.ics"><svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="footer.calendar">Add all ceremonies to your calendar</span></a></li>
+  <footer class="footer on-night">
+    <a class="brand brand--large" href="#top">
+      <span class="brand__mark" aria-hidden="true">S<span class="brand__amp">&amp;</span>A</span>
+      <span class="sr-only" data-t="foot.top">Back to the top</span>
+    </a>
+    <p class="footer__names" data-t="foot.names">Suhani Khetan · Aayush Agarwal</p>
+    <ul class="footer__facts" role="list">
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>
+        <time datetime="2026-12-12" data-t="foot.date">12 December 2026</time>
+      </li>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span data-t="foot.city">Jhunjhunu, Rajasthan</span>
+      </li>
     </ul>
-    <button class="motion-toggle" type="button" role="switch" aria-checked="true" data-component="motion-toggle">
-      <span class="motion-toggle__track" aria-hidden="true"><span class="motion-toggle__thumb"></span></span>
-      <span class="motion-toggle__label" data-i18n="motion.label">Animations</span>
-      <span class="motion-toggle__state" aria-hidden="true" data-motion-state>On</span>
-    </button>
+    <div class="footer__settings" role="group" aria-label="Page settings" data-t-attr="aria-label:foot.settings">
+      <button class="switch" type="button" role="switch" aria-checked="true" data-component="motion-switch" data-press>
+        <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+        <span class="switch__label" data-t="motion.label">Animations</span>
+      </button>
+    </div>
   </footer>
 
-  <button class="music-toggle" type="button" data-component="music-toggle" aria-controls="wedding-music" aria-pressed="false" aria-label="Play wedding music" title="Play wedding music">
-    <span class="music-toggle__disc" aria-hidden="true">
-      <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-      <svg class="music-toggle__icon music-toggle__icon--pause" viewBox="0 0 24 24" fill="currentColor" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  <button class="sound" type="button" data-component="sound" aria-controls="music" aria-pressed="false" data-press>
+    <span class="sound__disc" aria-hidden="true">
+      <svg class="sound__icon sound__icon--play" viewBox="0 0 24 24" focusable="false"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>
+      <svg class="sound__icon sound__icon--pause" viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="5" width="3.8" height="14" rx="1"/><rect x="13.7" y="5" width="3.8" height="14" rx="1"/></svg>
     </span>
+    <span class="sr-only" data-sound-label>Play music</span>
   </button>
-  <audio id="wedding-music" loop preload="none" playsinline>
+  <audio id="music" loop preload="none">
     <source src="assets/audio/wedding-music.webm" type="audio/webm; codecs=opus">
     <source src="assets/audio/wedding-music.mp3" type="audio/mpeg">
   </audio>

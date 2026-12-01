@@ -1,0 +1,73 @@
+/* Day rail: one link per date, sticky under the header for as long as the schedule is
+ * on screen. It lives inside the schedule, so it scrolls away with it; no script needed.
+ * schedule.js marks the day in view with aria-current. */
+.day-rail {
+  position: sticky;
+  top: var(--header-h);
+  z-index: var(--z-sticky);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  background: var(--c-night-glass);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border-block: var(--line-hair) solid var(--c-line-night);
+}
+
+.day-rail__list {
+  display: grid;
+  grid-template-columns: repeat(var(--days, 5), minmax(0, 1fr));
+  max-width: var(--wrap-wide);
+  margin: 0 auto;
+}
+
+.day-rail__link {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 3.5rem;
+  padding-block: var(--space-2);
+  color: var(--c-on-night-muted);
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.day-rail__num {
+  font-family: var(--font-display-latin);
+  font-size: var(--display-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.day-rail__weekday { font-size: var(--text-2xs); font-weight: var(--weight-medium); }
+
+.day-rail__link::after {
+  content: "";
+  position: absolute;
+  inset: auto 28% 0;
+  height: var(--line-accent);
+  border-radius: var(--radius-pill);
+  background: var(--c-gold-bright);
+  transform: scaleX(0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.day-rail__link[aria-current="true"] { color: var(--c-gold-on-night); }
+.day-rail__link[aria-current="true"]::after { transform: scaleX(1); }
+
+@media (hover: hover) {
+  .day-rail__link:hover { color: var(--c-on-night-strong); }
+  .day-rail__link:hover::after { transform: scaleX(0.55); }
+}
+
+/* Short screens: a compact rail, number and weekday side by side */
+@media (max-height: 31.25rem) {
+  .day-rail__link {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--size-tap);
+    padding-block: var(--space-2);
+  }
+  .day-rail__num { font-size: var(--text-lg); }
+}

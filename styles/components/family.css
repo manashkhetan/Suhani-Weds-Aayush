@@ -1,0 +1,158 @@
+/* Family: the host first (dark feature card), then the two hosts side by side, the
+ * special invitation and maternal family as a pair of cards, and the well-wishers roster.
+ * Every name on every card uses the same size: --family-name. */
+.family {
+  --family-name: var(--text-xl);
+  container: family / inline-size;
+  width: 100%;
+  max-width: var(--wrap-mid);
+  margin: var(--flow-lg) auto 0;
+}
+
+.family__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--flow-sm);
+  margin: 0;
+}
+
+@container family (min-width: 36rem) {
+  .family__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .family-card--feature,
+  .family-card--pair,
+  .family-card--roster { grid-column: 1 / -1; }
+}
+
+.family-card {
+  container: family-card / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--flow-md);
+  border: var(--line-hair) solid var(--c-line-day);
+  border-top: var(--line-accent) solid var(--c-gold);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, var(--c-day-0), var(--c-day-2));
+  box-shadow: var(--shadow-md);
+  color: var(--c-on-day);
+  text-align: center;
+  --hover-accent: var(--c-gold);
+  --hover-shadow: var(--shadow-lg);
+}
+
+.family-card--feature {
+  border-color: var(--c-line-night-strong);
+  border-top-color: var(--c-gold-bright);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--c-gold-wash), transparent 65%),
+    linear-gradient(160deg, var(--c-night-3), var(--c-night-1));
+  box-shadow: var(--shadow-lg);
+  color: var(--c-on-night);
+  --hover-accent: var(--c-gold-bright);
+}
+
+.family-card__role {
+  padding: var(--space-1) var(--space-4);
+  border: var(--line-hair) solid var(--c-line-day-strong);
+  border-radius: var(--radius-pill);
+  color: var(--c-wine-on-day);
+  font-family: var(--font-body);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+:lang(hi) .family-card__role { font-size: var(--text-sm); text-transform: none; }
+
+.family-card--feature .family-card__role { border-color: var(--c-line-night-strong); color: var(--c-gold-on-night); }
+
+.family-card__people {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  margin: 0;
+}
+
+.family-card__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.family-card__name {
+  color: var(--c-wine-on-day);
+  font-family: var(--font-display);
+  font-size: var(--family-name);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.family-card--feature .family-card__name { color: var(--c-on-night-strong); }
+
+.family-card__address {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--c-on-day-soft);
+  font-size: var(--text-sm);
+  text-align: start;
+}
+.family-card__address .icon { margin-top: var(--space-1); color: var(--c-gold-deep); }
+.family-card--feature .family-card__address { color: var(--c-on-night-soft); }
+.family-card--feature .family-card__address .icon { color: var(--c-gold-on-night); }
+
+/* Pair: stacked, divided by a rule; side by side once the card is wide enough */
+.family-card--pair .family-card__person + .family-card__person {
+  padding-top: var(--space-4);
+  border-top: var(--line-hair) solid var(--c-line-day);
+}
+
+@container family-card (min-width: 28rem) {
+  .family-card--pair .family-card__people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .family-card--pair .family-card__person + .family-card__person {
+    padding-top: 0;
+    border-top: 0;
+    border-inline-start: var(--line-hair) solid var(--c-line-day);
+  }
+}
+
+/* Roster: two columns of names on narrow cards; one flowing line with small diamonds
+ * between names once the card is wide enough for the diamonds never to dangle. */
+.family-card--roster .family-card__people {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+@container family-card (min-width: 40rem) {
+  .family-card--roster .family-card__people {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .family-card--roster .family-card__person { flex-direction: row; gap: var(--space-6); }
+
+  .family-card--roster .family-card__person:not(:last-child)::after {
+    content: "";
+    width: var(--space-2);
+    height: var(--space-2);
+    background: var(--c-gold);
+    transform: rotate(45deg);
+  }
+}
+
+.family-card__closing {
+  width: min(100%, 30rem);
+  padding-top: var(--space-4);
+  border-top: var(--line-hair) solid var(--c-line-day);
+  color: var(--c-gold-on-day);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-style: italic;
+}
+:lang(hi) .family-card__closing { font-style: normal; }

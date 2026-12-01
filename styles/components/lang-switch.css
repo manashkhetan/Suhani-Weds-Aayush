@@ -1,0 +1,26 @@
+/* Language switch: one button that names the other language. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-tap);
+  padding: 0 var(--space-4);
+  border: var(--line-hair) solid var(--c-line-night-strong);
+  border-radius: var(--radius-pill);
+  color: var(--c-on-night-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  --icon: var(--size-icon-sm);
+  --fill: var(--c-gold-bright);
+  --fill-ink: var(--c-on-day);
+  --fill-line: var(--c-gold-bright);
+}
+.lang-switch .icon { color: var(--c-gold-on-night); }
+.lang-switch__text { font-family: var(--font-body-deva); line-height: 1; }
+.lang-switch__text:lang(en) { font-family: var(--font-body-latin); }
+
+
+@media (max-width: 22rem) {
+  .lang-switch { padding-inline: var(--space-3); }
+  .lang-switch .icon { display: none; }
+}

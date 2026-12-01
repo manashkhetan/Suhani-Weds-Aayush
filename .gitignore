@@ -16,3 +16,6 @@ Desktop.ini
 # Local tooling
 .claude/
 .impeccable/
+
+# Docs
+docs/

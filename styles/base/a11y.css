@@ -1,0 +1,44 @@
+/* Accessibility primitives: hidden-but-read text, skip link, focus rings, motion switch. */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--c-gold-bright);
+  color: var(--c-on-day);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+.skip-link:focus-visible { transform: none; }
+
+:focus-visible {
+  outline: var(--focus-ring) solid var(--c-focus);
+  outline-offset: var(--focus-gap);
+}
+.on-day :focus-visible { outline-color: var(--c-focus-on-day); }
+
+/* Animations off (footer switch): stop every transition and animation, jump scrolls. */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: var(--dur-none) !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: var(--dur-none) !important;
+  scroll-behavior: auto !important;
+}
+
+/* Windows high-contrast: keep borders and focus visible */
+@media (forced-colors: active) {
+  .btn, .chip, .ceremony-card, .family-card, .couple__side { border: 1px solid CanvasText; }
+}
