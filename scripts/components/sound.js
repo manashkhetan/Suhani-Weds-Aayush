@@ -8,7 +8,7 @@
  */
 import { i18n } from '../core/i18n.js';
 
-const UNLOCK_EVENTS = ['pointerup', 'touchend', 'click', 'keydown'];
+const UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'pointerup', 'touchend', 'click', 'keydown', 'scroll', 'wheel'];
 
 export function initSound(button) {
   const audio = document.getElementById(button.getAttribute('aria-controls'));
@@ -54,9 +54,5 @@ export function initSound(button) {
   sync();
 
   UNLOCK_EVENTS.forEach((type) => window.addEventListener(type, onFirstGesture, { capture: true, passive: true }));
-  if (document.readyState === 'complete') tryPlay();
-  else {
-    const fallback = setTimeout(tryPlay, 2500);
-    window.addEventListener('load', () => { clearTimeout(fallback); tryPlay(); }, { once: true });
-  }
+  tryPlay();
 }
