@@ -4,6 +4,7 @@
  */
 import { i18n } from './core/i18n.js';
 import { mount } from './core/mount.js';
+import { initGate } from './components/gate.js';
 import { initHeader } from './components/header.js';
 import { initLangSwitch } from './components/lang-switch.js';
 import { initCountdown } from './components/countdown.js';
@@ -17,6 +18,7 @@ import { initPress } from './behaviors/press.js';
 i18n.apply();
 
 mount({
+  gate: initGate,
   header: initHeader,
   'lang-switch': initLangSwitch,
   countdown: initCountdown,

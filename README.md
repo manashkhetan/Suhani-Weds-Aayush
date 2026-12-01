@@ -61,8 +61,12 @@ tools/build-icons.mjs   writes the ceremony icon sprite
   switches with states, hidden labels for icon controls, the ticking countdown hidden from screen readers
   behind a quiet summary, 44px targets, and Windows high-contrast support.
 - **Language.** First visit follows the browser language; the choice is stored as `suhani-aayush-lang`.
-- **Music.** Starts once the page loads, or on the visitor's first tap, click or key press where the browser
-  blocks sound. The floating button pauses and resumes it.
+- **Opening screen.** Every visit and every reload opens on a pair of haveli doors (`components/gate`). The
+  only way in is choosing English or हिन्दी: that sets the language, counts as the visitor's own tap so
+  the browser lets the music start, and the doors part to the hero (at once with animations off). It cannot
+  be skipped, keeps keyboard focus on the two choices, and steps aside if scripts fail or are off.
+- **Music.** Starts with the language choice on the opening screen; where a browser still blocks it, the
+  next tap, click or key press starts it. The floating button pauses and resumes it.
 - **Motion is the visitor's choice.** Animations are on by default; the footer switch turns them off and
   is remembered (`suhani-aayush-motion`, applied before first paint).
 

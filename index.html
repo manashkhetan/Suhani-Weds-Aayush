@@ -6,9 +6,14 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#20040e">
   <script>
-    /* Before first paint: scripts are on, and animations follow the visitor's saved choice (on by default). */
+    /* Before first paint: scripts are on, the opening screen is up, and animations follow the
+     * visitor's saved choice (on by default). If the page scripts fail to run (they always run
+     * before DOMContentLoaded), the opening screen steps aside so the invitation stays readable. */
     (function (d) {
-      d.classList.add('js');
+      d.classList.add('js', 'gate-on');
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!d.classList.contains('gate-ready')) d.classList.remove('gate-on');
+      });
       var m = 'on';
       try { if (localStorage.getItem('suhani-aayush-motion') === 'off') m = 'off'; } catch (e) {}
       d.dataset.motion = m;
@@ -42,6 +47,33 @@
   <script type="module" src="scripts/main.js"></script>
 </head>
 <body>
+  <!-- Opening screen: shown on every visit and every reload. Choosing a language opens the
+       invitation and, being a real tap or click, lets the background music start. -->
+  <div class="gate on-night" data-component="gate" data-audio="music" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-prompt">
+    <div class="gate__door gate__door--start" aria-hidden="true"></div>
+    <div class="gate__door gate__door--end" aria-hidden="true"></div>
+    <div class="gate__content">
+      <div class="gate__crest">
+        <img class="gate__emblem" src="assets/images/emblem/ganesh-emblem-320.webp" width="320" height="320" alt="">
+        <p class="gate__mantra" lang="sa">॥ श्री गणेशाय नमः ॥</p>
+        <h2 class="gate__kicker" id="gate-title">
+          <span class="gate__kicker-en" lang="en">Wedding Invitation</span>
+          <span class="gate__kicker-hi" lang="hi">विवाह निमंत्रण</span>
+        </h2>
+      </div>
+      <div class="gate__ask">
+        <p class="gate__prompt" id="gate-prompt">
+          <span lang="en">Choose your language to open the invitation</span>
+          <span lang="hi">निमंत्रण खोलने के लिए भाषा चुनें</span>
+        </p>
+        <div class="gate__choices">
+          <button class="btn btn--gold gate__choice" type="button" lang="en" data-gate-lang="en" data-press>English</button>
+          <button class="btn btn--gold gate__choice" type="button" lang="hi" data-gate-lang="hi" data-press>हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#invitation" data-t="skip">Skip to the invitation</a>
 
   <header class="header" data-component="header">
@@ -88,7 +120,7 @@
           </p>
         </div>
 
-        <h1 class="sr-only" id="hero-heading" data-t="hero.heading">Suhani &amp; Aayush</h1>
+        <h1 class="sr-only" id="hero-heading" tabindex="-1" data-t="hero.heading">Suhani &amp; Aayush</h1>
 
         <div class="couple" role="group" aria-label="The bride and the groom" data-t-attr="aria-label:hero.families">
           <div class="couple__side couple__side--bride hover-card">

@@ -1,0 +1,165 @@
+/* Gate: the opening screen. Two haveli doors close over the page with the invitation crest on top.
+ * Shown from first paint while <html> has .gate-on (set by the inline script, so never without
+ * JavaScript). Choosing a language adds .is-opening: the crest fades and the doors part to reveal
+ * the hero. With animations off the doors open at once; the screen itself never depends on motion. */
+.gate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-gate);
+  background: transparent;
+  overflow: hidden;
+}
+
+html.gate-on .gate,
+.gate.is-opening { display: grid; }
+
+/* No scrolling the page behind the closed doors */
+html.gate-on { overflow: hidden; }
+
+/* The hero waits behind the doors and makes its entrance as they open */
+html.gate-on .hero__inner > * { animation-play-state: paused; }
+
+/* ---- Doors ---- */
+.gate__door {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  background-color: var(--c-night-1);
+  background-image:
+    radial-gradient(ellipse 70% 55% at var(--seam) 45%, var(--c-gold-wash), transparent 70%),
+    linear-gradient(var(--c-night-2), var(--c-night-0));
+  transition: transform var(--dur-gate) var(--ease-in-out) var(--dur-gate-delay);
+}
+
+.gate__door--start { inset-inline-start: 0; --seam: 100%; --open: -100%; }
+.gate__door--end { inset-inline-end: 0; --seam: 0%; --open: 100%; }
+[dir="rtl"] .gate__door--start { --open: 100%; }
+[dir="rtl"] .gate__door--end { --open: -100%; }
+
+/* Carved panel frame on each half-door */
+.gate__door::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-4);
+  border: var(--line-hair) solid var(--c-line-night-strong);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);
+  box-shadow: inset 0 0 0 var(--space-2) var(--c-night-veil), inset 0 0 0 calc(var(--space-2) + var(--line-hair)) var(--c-line-night);
+}
+
+/* ---- Crest and choices ---- */
+.gate__content {
+  position: relative;
+  z-index: var(--z-raised);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-6);
+  width: min(100%, var(--wrap-text));
+  min-height: 100%;
+  margin-inline: auto;
+  padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-5) max(var(--space-6), env(safe-area-inset-bottom));
+  overflow-y: auto;
+  /* A soft veil behind the text hides the door seam where it would cross the text */
+  background: radial-gradient(closest-side, var(--c-night-1) 62%, transparent);
+  color: var(--c-gold-on-night);
+  text-align: center;
+  text-shadow: var(--text-shadow-night);
+  transition:
+    opacity var(--dur-gate-fade) var(--ease-out),
+    transform var(--dur-gate-fade) var(--ease-out);
+}
+
+.gate__crest {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.gate__ask {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: var(--line-hair) solid color-mix(in srgb, var(--c-gold-on-night) 25%, transparent);
+}
+
+.gate__emblem {
+  width: var(--size-emblem);
+  height: var(--size-emblem);
+  object-fit: contain;
+  filter: var(--glow-emblem);
+}
+
+.gate__mantra {
+  font-family: var(--font-sacred);
+  font-size: var(--text-lg);
+  line-height: var(--leading-deva);
+}
+
+.gate__kicker {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--c-on-night-strong);
+}
+
+.gate__kicker-en {
+  font-family: var(--font-display-latin);
+  font-size: var(--display-md);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-label);
+}
+
+.gate__kicker-hi {
+  color: var(--c-gold-on-night);
+  font-family: var(--font-display-deva);
+  font-size: var(--display-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-deva);
+}
+
+.gate__prompt {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--c-on-night-soft);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.gate__choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-block-start: var(--space-1);
+}
+
+.gate__choice { min-width: var(--size-gate-choice); font-size: var(--text-md); }
+.gate__choice:lang(hi) { font-family: var(--font-body-deva); letter-spacing: var(--tracking-normal); }
+
+/* Short landscape screens (phones on their side): crest on the left, the choice on the right */
+@media (orientation: landscape) and (max-height: 31.25rem) {
+  .gate__content {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-6);
+    width: min(100%, var(--wrap-mid));
+    padding-block: var(--space-3);
+  }
+  .gate__crest { gap: var(--space-2); }
+  .gate__ask { padding-top: 0; border-top: 0; gap: var(--space-3); }
+  .gate__emblem { width: var(--size-emblem-sm); height: var(--size-emblem-sm); }
+  .gate__choices { margin-block-start: 0; }
+}
+
+/* ---- Opening ---- */
+.gate.is-opening { pointer-events: none; }
+.gate.is-opening .gate__content { opacity: 0; transform: scale(0.96); }
+.gate.is-opening .gate__door { transform: translateX(var(--open)); }
+
+/* Windows high-contrast: keep the door seam and buttons visible */
+@media (forced-colors: active) {
+  .gate__door { background: Canvas; border-color: CanvasText; }
+}

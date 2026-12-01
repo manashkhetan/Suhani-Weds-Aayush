@@ -47,5 +47,6 @@
 @import url("components/sound.css") layer(components);
 @import url("components/control.css") layer(components);
 @import url("components/hover-card.css") layer(components);
+@import url("components/gate.css") layer(components);
 
 @import url("utilities/utilities.css") layer(utilities);
